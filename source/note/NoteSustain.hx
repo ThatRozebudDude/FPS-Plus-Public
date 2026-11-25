@@ -50,8 +50,16 @@ class NoteSustain extends FlxSprite
 
 	public function new(_strumTime:Float, _length:Float, _direction:Int, _mustPress:Bool, _type:String, ?_parent:Note){
 		super();
-
 		makeGraphic(1, 1, 0xFFFFFFFF);
+		setup(_strumTime, _length, _direction, _mustPress, _type, _parent);
+	}
+
+	public function setup(_strumTime:Float, _length:Float, _direction:Int, _mustPress:Bool, _type:String, ?_parent:Note):Void{
+		started = false;
+		parent = null;
+		clipRect = null;
+		visible = true;
+
 		scrollFactor.set(0, 0);
 
 		strumTime = Math.max(_strumTime + Config.offset, 0);

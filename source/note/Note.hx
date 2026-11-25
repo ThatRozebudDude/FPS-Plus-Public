@@ -70,6 +70,20 @@ class Note extends FlxSprite
 
 	public function new(_strumTime:Float, _direction:Int, _type:String, _mustPress:Bool){
 		super();
+		setup(_strumTime, _direction, _type, _mustPress);
+	}
+
+	public function setup(_strumTime:Float, _direction:Int, _type:String, _mustPress:Bool):Void{
+		wasGoodHit = false;
+		timing = 0;
+		rating = "";
+		canBeHit = false;
+		inRange = false;
+		tooLate = false;
+		didTooLateAction = false;
+		sustain = null;
+		clipRect = null;
+		visible = true;
 
 		if(_type != null){
 			type = _type;

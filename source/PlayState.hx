@@ -1,5 +1,6 @@
 package;
 
+import Chart.NoteDefinition;
 import flixel.util.typeLimit.OneOfTwo;
 import Chart.ChartFormat;
 import Chart.EventDefinition;
@@ -204,8 +205,11 @@ class PlayState extends MusicBeatState
 
 	public var notes:FlxTypedGroup<Note>;
 	public var noteSustains:FlxTypedGroup<NoteSustain>;
-	public var unspawnNotes:Array<Note> = [];
-	public var unspawnSustains:Array<NoteSustain> = [];
+	//public var unspawnNotes:Array<Note> = [];
+	//public var unspawnSustains:Array<NoteSustain> = [];
+
+	static final NOTE_SPAWN_AHEAD_TIME:Float = 3000;
+	public var unspawnedNoteData:Array<NoteDefinition>;
 
 	public var activeSustains:Array<NoteSustain> = [];
 
@@ -1103,50 +1107,102 @@ class PlayState extends MusicBeatState
 
 		vocals.play().pause();
 		FlxG.sound.list.add(vocals);
-
-		var playerCounter:Int = 0;
-
+		
+		unspawnedNoteData = chart.notes.copy();
+		var removeNotes:Array<NoteDefinition> = [];
+		if(sectionStart){
+			for(data in unspawnedNoteData){
+				if(data.time < sectionStartTime){
+					removeNotes.push(data);
+				}
+			}
+			unspawnedNoteData = unspawnedNoteData.filter(function(data:NoteDefinition):Bool{
+				return !removeNotes.contains(data);
+			});
+		}
+		
 		var preloadSplashList:Array<String> = [];
 		var preloadCoverList:Array<String> = [];
+		var checkedTagPrefixes:Array<String> = [];
+		var checkedNoteSkins:Array<String> = [];
 
-		for(noteData in chart.notes){
-			if(sectionStart && noteData.time < sectionStartTime){
-				continue;
-			}
+		//Preload note graphics and splash stuff so the game doesn't stutter while loading them for the first time mid-song.
+		for(data in unspawnedNoteData){
+			var prefix:String = data.tag.split(";")[0];
+			if(!checkedTagPrefixes.contains(prefix)){
+				checkedTagPrefixes.push(prefix);
+				var noteSkinClassName:String = Note.defaultSkin;
 
-			var note:Note = new Note(noteData.time, noteData.direction, noteData.tag, noteData.player);
-
-			if(note.noteSplashOverride != null && !preloadSplashList.contains(note.noteSplashOverride)){
-				preloadSplashList.push(note.noteSplashOverride);
-			}
-				
-			if(note.holdCoverOverride != null && !preloadCoverList.contains(note.holdCoverOverride)){
-				preloadCoverList.push(note.holdCoverOverride);
-			}
-
-			setNoteFunctions(note);
-				
-			unspawnNotes.push(note);
-
-			if(noteData.length > 0){
-				var finalLength:Float = 0;
-				for(l in 0...noteData.length){
-					finalLength += Conductor.getStepCrotchetMs(noteData.time + finalLength);
+				if(NoteType.types.exists(prefix)){
+					noteSkinClassName = NoteType.types.get(prefix).skin;
 				}
 
-				var noteSustain:NoteSustain = new NoteSustain(noteData.time, finalLength, noteData.direction, noteData.player, noteData.tag, note);
-				final scrollSpeed = (Config.scrollSpeedOverride > 0 ? Config.scrollSpeedOverride : FlxMath.roundDecimal(chart.meta.scroll, 2)) * (noteSustain.mustPress ? scrollSpeedMultiplierPlayer : scrollSpeedMultiplierOpponent);
-				noteSustain.setSustainLength(scrollSpeed);
-				setSustainFunctions(noteSustain);
-				noteSustain.calculateMaxScore();
-				unspawnSustains.push(noteSustain);
+				if(ScriptableNoteSkin.listScriptClasses().contains("noteskins."+noteSkinClassName)){
+					noteSkinClassName = "noteskins."+noteSkinClassName;
+				}
+				#if BACKWARD_COMPATIBILITY
+				else if(ScriptableNoteSkin.listScriptClasses().contains(noteSkinClassName)){}
+				#end
+				else{ noteSkinClassName = "noteskins.Default"; }
 
-				note.sustain = noteSustain;
+				if(!checkedNoteSkins.contains(noteSkinClassName)){
+					checkedNoteSkins.push(noteSkinClassName);
+					var noteSkin:NoteSkinBase = ScriptableNoteSkin.scriptInit(noteSkinClassName);
+
+					//Note Graphics
+					if(noteSkin.info.path != null){
+						Paths.image(noteSkin.info.path);
+					}
+					if(noteSkin.info.paths != null){
+						for(path in noteSkin.info.paths){
+							Paths.image(path);
+						}
+					}
+					if(noteSkin.info.noteInfoList[0].pathOverride != null){
+						Paths.image(noteSkin.info.noteInfoList[0].pathOverride);
+					}
+					if(noteSkin.info.noteInfoList[0].pathsOverride != null){
+						for(path in noteSkin.info.noteInfoList[0].pathsOverride){
+							Paths.image(path);
+						}
+					}
+					if(noteSkin.info.noteInfoList[1].pathOverride != null){
+						Paths.image(noteSkin.info.noteInfoList[1].pathOverride);
+					}
+					if(noteSkin.info.noteInfoList[1].pathsOverride != null){
+						for(path in noteSkin.info.noteInfoList[1].pathsOverride){
+							Paths.image(path);
+						}
+					}
+					if(noteSkin.info.noteInfoList[2].pathOverride != null){
+						Paths.image(noteSkin.info.noteInfoList[2].pathOverride);
+					}
+					if(noteSkin.info.noteInfoList[2].pathsOverride != null){
+						for(path in noteSkin.info.noteInfoList[2].pathsOverride){
+							Paths.image(path);
+						}
+					}
+					if(noteSkin.info.noteInfoList[3].pathOverride != null){
+						Paths.image(noteSkin.info.noteInfoList[3].pathOverride);
+					}
+					if(noteSkin.info.noteInfoList[3].pathsOverride != null){
+						for(path in noteSkin.info.noteInfoList[3].pathsOverride){
+							Paths.image(path);
+						}
+					}
+
+					//Splash
+					if(noteSkin.info.noteSplashOverride != null && !preloadSplashList.contains(noteSkin.info.noteSplashOverride)){
+						preloadSplashList.push(noteSkin.info.noteSplashOverride);
+					}
+						
+					//Hold Cover
+					if(noteSkin.info.holdCoverOverride != null && !preloadCoverList.contains(noteSkin.info.holdCoverOverride)){
+						preloadCoverList.push(noteSkin.info.holdCoverOverride);
+					}
+				}
 			}
 		}
-
-		unspawnNotes.sort(sortByNotes);
-		unspawnSustains.sort(sortBySustains);
 
 		if(preloadSplashList.length > 0){
 			for(splash in preloadSplashList){
@@ -1163,6 +1219,51 @@ class PlayState extends MusicBeatState
 				}
 			}
 			preloadCover.destroy();
+		}
+	}
+
+	function createNote(data:NoteDefinition):Void{
+		var note:Note = notes.getFirstAvailable();
+
+		if(note != null){
+			note.revive();
+			note.setup(data.time, data.direction, data.tag, data.player);
+		}
+		else{
+			note = new Note(data.time, data.direction, data.tag, data.player);
+		}
+		
+		setNoteFunctions(note);
+		
+		if(!notes.members.contains(note)){
+			notes.add(note);
+		}
+		
+		if(data.length > 0){
+			var finalLength:Float = 0;
+			for(l in 0...data.length){
+				finalLength += Conductor.getStepCrotchetMs(data.time + finalLength);
+			}
+			
+			var noteSustain:NoteSustain = noteSustains.getFirstAvailable();
+			
+			if(noteSustain != null){
+				noteSustain.revive();
+				noteSustain.setup(data.time, finalLength, data.direction, data.player, data.tag, note);
+			}
+			else{
+				noteSustain = new NoteSustain(data.time, finalLength, data.direction, data.player, data.tag, note);
+			}
+
+			final scrollSpeed = (Config.scrollSpeedOverride > 0 ? Config.scrollSpeedOverride : FlxMath.roundDecimal(chart.meta.scroll, 2)) * (noteSustain.mustPress ? scrollSpeedMultiplierPlayer : scrollSpeedMultiplierOpponent);
+			noteSustain.setSustainLength(scrollSpeed);
+			setSustainFunctions(noteSustain);
+			noteSustain.calculateMaxScore();
+			note.sustain = noteSustain;
+
+			if(!noteSustains.members.contains(noteSustain)){
+				noteSustains.add(noteSustain);
+			}
 		}
 	}
 
@@ -1675,29 +1776,29 @@ class PlayState extends MusicBeatState
 		if(health <= 0){ gameOver(); }
 		if(deathCharacterOverride != null){ deathCharacterOverride = null; }
 
-		if(unspawnNotes[0] != null){
-			if (unspawnNotes[0].strumTime - Conductor.songPosition < 3000){
-				var dunceNote:Note = unspawnNotes[0];
-				notes.add(dunceNote);
+		// if(unspawnNotes[0] != null){
+		// 	if (unspawnNotes[0].strumTime - Conductor.songPosition < 3000){
+		// 		var dunceNote:Note = unspawnNotes[0];
+		// 		notes.add(dunceNote);
 
-				var index:Int = unspawnNotes.indexOf(dunceNote);
-				unspawnNotes.splice(index, 1);
+		// 		var index:Int = unspawnNotes.indexOf(dunceNote);
+		// 		unspawnNotes.splice(index, 1);
 
-				sortNotes();
-			}
-		}
+		// 		sortNotes();
+		// 	}
+		// }
 
-		if(unspawnSustains[0] != null){
-			if (unspawnSustains[0].strumTime - Conductor.songPosition < 3000){
-				var dunceNote:NoteSustain = unspawnSustains[0];
-				noteSustains.add(dunceNote);
+		// if(unspawnSustains[0] != null){
+		// 	if (unspawnSustains[0].strumTime - Conductor.songPosition < 3000){
+		// 		var dunceNote:NoteSustain = unspawnSustains[0];
+		// 		noteSustains.add(dunceNote);
 
-				var index:Int = unspawnSustains.indexOf(dunceNote);
-				unspawnSustains.splice(index, 1);
+		// 		var index:Int = unspawnSustains.indexOf(dunceNote);
+		// 		unspawnSustains.splice(index, 1);
 
-				sortSustains();
-			}
-		}
+		// 		sortSustains();
+		// 	}
+		// }
 
 		if(startedCountdown){
 			updateNote();
@@ -1773,6 +1874,19 @@ class PlayState extends MusicBeatState
 	}
 
 	function updateNote(){
+		//Create new notes.
+		var createdNote:Bool = false;
+		while(unspawnedNoteData.length > 0 && unspawnedNoteData[0].time - NOTE_SPAWN_AHEAD_TIME <= Conductor.songPosition){
+			createNote(unspawnedNoteData[0]);
+			unspawnedNoteData.splice(0, 1);
+			createdNote = true;
+		}
+		if(createdNote){
+			sortNotes();
+			sortSustains();
+		}
+		
+		//Update note positions.
 		notes.forEachAlive(function(note:Note){
 			final targetStrum:FlxSprite = note.mustPress ? (playerStrums.members[Math.floor(Math.abs(note.direction))]) : (enemyStrums.members[Math.floor(Math.abs(note.direction))]);
 			final scrollSpeed:Float = (Config.scrollSpeedOverride > 0 ? Config.scrollSpeedOverride : FlxMath.roundDecimal(chart.meta.scroll, 2)) * (note.mustPress ? scrollSpeedMultiplierPlayer : scrollSpeedMultiplierOpponent);
@@ -1802,7 +1916,7 @@ class PlayState extends MusicBeatState
 				if(note.tooLate || note.wasGoodHit){
 					note.active = false;
 					note.visible = false;
-					note.destroy();
+					note.kill();
 				}
 			}
 
@@ -1867,7 +1981,7 @@ class PlayState extends MusicBeatState
 
 				daNote.hitCallback(daNote, dad);
 					
-				daNote.destroy();
+				daNote.kill();
 			}
 		});
 	}
@@ -2273,8 +2387,7 @@ class PlayState extends MusicBeatState
 		}
 		for(sustain in sustainsToDestroy){
 			activeSustains.remove(sustain);
-			noteSustains.remove(sustain, true);
-			sustain.destroy();
+			sustain.kill();
 			sustain = null;
 		}
 		sustainsToDestroy = [];
@@ -2492,7 +2605,7 @@ class PlayState extends MusicBeatState
 
 			note.hitCallback(note, boyfriend);
 
-			note.destroy();
+			note.kill();
 		}
 	}
 
@@ -3231,11 +3344,11 @@ class PlayState extends MusicBeatState
 
 		final scrollSpeed = (Config.scrollSpeedOverride > 0 ? Config.scrollSpeedOverride : FlxMath.roundDecimal(chart.meta.scroll, 2)) * (scrollSpeedMultiplierPlayer);
 		
-		for(sustain in unspawnSustains){
-			if(sustain.mustPress){
-				sustain.setSustainLength(scrollSpeed);
-			}
-		}
+		// for(sustain in unspawnSustains){
+		// 	if(sustain.mustPress){
+		// 		sustain.setSustainLength(scrollSpeed);
+		// 	}
+		// }
 		noteSustains.forEachAlive(function(sustain){
 			if(sustain.mustPress){
 				sustain.setSustainLength(scrollSpeed);
@@ -3250,11 +3363,11 @@ class PlayState extends MusicBeatState
 
 		final scrollSpeed = (Config.scrollSpeedOverride > 0 ? Config.scrollSpeedOverride : FlxMath.roundDecimal(chart.meta.scroll, 2)) * (scrollSpeedMultiplierOpponent);
 
-		for(sustain in unspawnSustains){
-			if(!sustain.mustPress){
-				sustain.setSustainLength(scrollSpeed);
-			}
-		}
+		// for(sustain in unspawnSustains){
+		// 	if(!sustain.mustPress){
+		// 		sustain.setSustainLength(scrollSpeed);
+		// 	}
+		// }
 		noteSustains.forEachAlive(function(sustain){
 			if(!sustain.mustPress){
 				sustain.setSustainLength(scrollSpeed);
