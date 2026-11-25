@@ -1776,30 +1776,6 @@ class PlayState extends MusicBeatState
 		if(health <= 0){ gameOver(); }
 		if(deathCharacterOverride != null){ deathCharacterOverride = null; }
 
-		// if(unspawnNotes[0] != null){
-		// 	if (unspawnNotes[0].strumTime - Conductor.songPosition < 3000){
-		// 		var dunceNote:Note = unspawnNotes[0];
-		// 		notes.add(dunceNote);
-
-		// 		var index:Int = unspawnNotes.indexOf(dunceNote);
-		// 		unspawnNotes.splice(index, 1);
-
-		// 		sortNotes();
-		// 	}
-		// }
-
-		// if(unspawnSustains[0] != null){
-		// 	if (unspawnSustains[0].strumTime - Conductor.songPosition < 3000){
-		// 		var dunceNote:NoteSustain = unspawnSustains[0];
-		// 		noteSustains.add(dunceNote);
-
-		// 		var index:Int = unspawnSustains.indexOf(dunceNote);
-		// 		unspawnSustains.splice(index, 1);
-
-		// 		sortSustains();
-		// 	}
-		// }
-
 		if(startedCountdown){
 			updateNote();
 			opponentNoteCheck();
@@ -3344,11 +3320,6 @@ class PlayState extends MusicBeatState
 
 		final scrollSpeed = (Config.scrollSpeedOverride > 0 ? Config.scrollSpeedOverride : FlxMath.roundDecimal(chart.meta.scroll, 2)) * (scrollSpeedMultiplierPlayer);
 		
-		// for(sustain in unspawnSustains){
-		// 	if(sustain.mustPress){
-		// 		sustain.setSustainLength(scrollSpeed);
-		// 	}
-		// }
 		noteSustains.forEachAlive(function(sustain){
 			if(sustain.mustPress){
 				sustain.setSustainLength(scrollSpeed);
@@ -3363,11 +3334,6 @@ class PlayState extends MusicBeatState
 
 		final scrollSpeed = (Config.scrollSpeedOverride > 0 ? Config.scrollSpeedOverride : FlxMath.roundDecimal(chart.meta.scroll, 2)) * (scrollSpeedMultiplierOpponent);
 
-		// for(sustain in unspawnSustains){
-		// 	if(!sustain.mustPress){
-		// 		sustain.setSustainLength(scrollSpeed);
-		// 	}
-		// }
 		noteSustains.forEachAlive(function(sustain){
 			if(!sustain.mustPress){
 				sustain.setSustainLength(scrollSpeed);
