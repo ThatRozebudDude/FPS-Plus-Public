@@ -56,9 +56,13 @@ class NoteSustain extends FlxSprite
 
 	public function setup(_strumTime:Float, _length:Float, _direction:Int, _mustPress:Bool, _type:String, ?_parent:Note):Void{
 		started = false;
+		scoreGiven = 0;
+		stepTimer = 0;
 		parent = null;
 		clipRect = null;
 		visible = true;
+		angle = 0;
+		color = 0xFFFFFFFF;
 
 		scrollFactor.set(0, 0);
 

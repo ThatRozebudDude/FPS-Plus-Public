@@ -84,6 +84,8 @@ class Note extends FlxSprite
 		sustain = null;
 		clipRect = null;
 		visible = true;
+		angle = 0;
+		color = 0xFFFFFFFF;
 
 		if(_type != null){
 			type = _type;
