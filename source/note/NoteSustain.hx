@@ -54,7 +54,8 @@ class NoteSustain extends FlxSprite
 		setup(_strumTime, _length, _direction, _mustPress, _type, _parent);
 	}
 
-	public function setup(_strumTime:Float, _length:Float, _direction:Int, _mustPress:Bool, _type:String, ?_parent:Note):Void{
+	//The values that get reset when reusing a sustain. Might be a bit overkill but whatever.
+	inline function resetValues():Void{
 		started = false;
 		scoreGiven = 0;
 		stepTimer = 0;
@@ -63,6 +64,16 @@ class NoteSustain extends FlxSprite
 		visible = true;
 		angle = 0;
 		color = 0xFFFFFFFF;
+		velocity.set();
+		acceleration.set();
+		drag.set();
+		angularVelocity = 0;
+		angularAcceleration = 0;
+		angularDrag = 0;
+	}
+
+	public function setup(_strumTime:Float, _length:Float, _direction:Int, _mustPress:Bool, _type:String, ?_parent:Note):Void{
+		resetValues();
 
 		scrollFactor.set(0, 0);
 

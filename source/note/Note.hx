@@ -73,7 +73,8 @@ class Note extends FlxSprite
 		setup(_strumTime, _direction, _type, _mustPress);
 	}
 
-	public function setup(_strumTime:Float, _direction:Int, _type:String, _mustPress:Bool):Void{
+	//The values that get reset when reusing a note. Might be a bit overkill but whatever.
+	inline function resetValues():Void{
 		wasGoodHit = false;
 		timing = 0;
 		rating = "";
@@ -86,6 +87,16 @@ class Note extends FlxSprite
 		visible = true;
 		angle = 0;
 		color = 0xFFFFFFFF;
+		velocity.set();
+		acceleration.set();
+		drag.set();
+		angularVelocity = 0;
+		angularAcceleration = 0;
+		angularDrag = 0;
+	}
+
+	public function setup(_strumTime:Float, _direction:Int, _type:String, _mustPress:Bool):Void{
+		resetValues();
 
 		if(_type != null){
 			type = _type;
