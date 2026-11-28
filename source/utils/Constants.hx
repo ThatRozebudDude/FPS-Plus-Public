@@ -10,6 +10,7 @@ class Constants {
 	public static final GIT_BRANCH:String = GitCommit.getGitBranch();
 	public static final GIT_HASH:String = GitCommit.getGitCommitHash();
 
+	public static final GAME_FRAMERATE:Int = 999;
 	public static final MENU_FRAMERATE:Int = 240;
 	public static final EDITOR_FRAMERATE:Int = 120;
 

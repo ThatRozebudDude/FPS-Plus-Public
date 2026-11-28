@@ -1,5 +1,6 @@
 package editors;
 
+import utils.Constants;
 import caching.ImageCache;
 import characters.CharacterInfoBase;
 import characters.ScriptableCharacter;
@@ -64,7 +65,7 @@ class AnimationEditor extends FlxState
 
 	override function create(){
 
-		Config.setFramerate(144);
+		Config.setFramerate(Constants.MENU_FRAMERATE);
 
 		camGame = new FlxCameraExt();
 		camHUD = new FlxCameraExt();

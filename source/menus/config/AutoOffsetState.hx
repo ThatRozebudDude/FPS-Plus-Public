@@ -1,5 +1,6 @@
 package menus.config;
 
+import utils.Constants;
 import config.Config;
 import extensions.flixel.FlxTextExt;
 import flixel.FlxG;
@@ -40,7 +41,7 @@ class AutoOffsetState extends MusicBeatState
 
 	override function create() {	
 	
-		Config.setFramerate(240);
+		Config.setFramerate(Constants.MENU_FRAMERATE);
 
 		//Setup Conductor
 		Conductor.changeBPM(100);

@@ -1,5 +1,6 @@
 package;
 
+import utils.Constants;
 import flixel.graphics.frames.FlxBitmapFont;
 import extensions.flixel.text.FlxBitmapTextExt;
 import Chart.NoteDefinition;
@@ -402,7 +403,7 @@ class PlayState extends MusicBeatState
 
 		songPreload();
 		
-		Config.setFramerate(999);
+		Config.setFramerate(Constants.GAME_FRAMERATE);
 
 		camTween = tweenManager.tween(this, {}, 0);
 		camZoomTween = tweenManager.tween(this, {}, 0);

@@ -245,7 +245,7 @@ class BasePauseSubState extends MusicBeatSubState
 	}
 
 	function unpause():Void{
-		Config.setFramerate(999);
+		Config.setFramerate(Constants.GAME_FRAMERATE);
 		for(script in PlayState.instance.scripts){ script.unpause(); }
 		close();
 	}
