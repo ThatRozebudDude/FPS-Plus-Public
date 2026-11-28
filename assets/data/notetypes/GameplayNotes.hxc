@@ -1,0 +1,25 @@
+package notetypes;
+
+class GameplayNotes extends NoteType
+{
+
+	override function defineTypes():Void{
+		registerNoteType({prefix: "autoplayIgnore", noteHit: autoplayIgnoreHit, noteMiss: autoplayIgnoreMiss, sustainHit: autoplayIgnoreSustainHit, sustainMiss: autoplayIgnoreSustainMiss, scoring: {
+			autoplayIgnore: true
+		}, editor: {
+			description: AUTOPLAY_IGNORE_DESC
+		}});
+	}
+
+
+
+	function autoplayIgnoreHit(note:Note, character:Character){}
+	function autoplayIgnoreSustainHit(note:NoteSustain, character:Character){}
+	function autoplayIgnoreMiss(note:Note, character:Character){}
+	function autoplayIgnoreSustainMiss(note:NoteSustain, character:Character){}
+
+
+
+	final AUTOPLAY_IGNORE_DESC:String = "Autoplay and the opponent ignore this note.";
+
+}

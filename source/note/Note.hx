@@ -93,6 +93,7 @@ class Note extends FlxSprite
 		angularVelocity = 0;
 		angularAcceleration = 0;
 		angularDrag = 0;
+		active = true;
 	}
 
 	public function setup(_strumTime:Float, _direction:Int, _type:String, _mustPress:Bool):Void{
@@ -174,7 +175,7 @@ class Note extends FlxSprite
 		updateHitbox();
 		scrollFactor.set(0, 0);
 
-		animation.play("scroll");
+		animation.play("scroll", true);
 
 		alpha = noteSkin.info.alpha;
 		blend = noteSkin.info.blend;
@@ -192,13 +193,13 @@ class Note extends FlxSprite
 		super.update(elapsed);
 
 		//Glow note stuff.
-		if(Config.noteGlow){
-			if(canBeHit && animation.curAnim.name == "scroll" && canGlow){
-				glow();
+		if(Config.noteGlow && canGlow && mustPress){
+			if(canBeHit && animation.curAnim.name == "scroll"){
+				animation.play("glow", true);
 			}
 
-			if (tooLate && animation.curAnim.name == "glow"){
-				idle();
+			if(tooLate && animation.curAnim.name == "glow"){
+				animation.play("scroll", true);
 			}
 		}
 
@@ -220,14 +221,6 @@ class Note extends FlxSprite
 		inRange = (strumTime > songPosition - (hitRegion.shit * hitRegionFactor)
 				&& strumTime < songPosition + (hitRegion.shit * hitRegionFactor))
 				&& (!wasGoodHit);
-	}
-
-	inline public function glow():Void{
-		animation.play("glow");
-	}
-
-	inline public function idle():Void{
-		animation.play("scroll");
 	}
 
 	public function beat(curBeat:Int):Void{

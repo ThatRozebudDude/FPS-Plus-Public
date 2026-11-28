@@ -26,7 +26,7 @@ class Conductor extends FlxBasic
 
 	public static var bpmChanges:Array<BPMDefinition> = [];
 
-	static final EPSILON:Float = 0.0001; //Make sure that the beat doesn't snap back.
+	static final EPSILON:Float = 0.001; //Make sure that the beat doesn't snap back.
 
 	public inline static function init():Void{
 		FlxG.plugins.addPlugin(new Conductor());
@@ -57,7 +57,7 @@ class Conductor extends FlxBasic
 			onStepHit.dispatch();
 		}
 		
-		if(Math.floor(beat) != prevBeat && Math.floor(beat + EPSILON) != prevStep){
+		if(Math.floor(beat) != prevBeat && Math.floor(beat + EPSILON) != prevBeat){
 			onBeatHit.dispatch();
 		}
 	}

@@ -70,6 +70,7 @@ class NoteSustain extends FlxSprite
 		angularVelocity = 0;
 		angularAcceleration = 0;
 		angularDrag = 0;
+		active = true;
 	}
 
 	public function setup(_strumTime:Float, _length:Float, _direction:Int, _mustPress:Bool, _type:String, ?_parent:Note):Void{

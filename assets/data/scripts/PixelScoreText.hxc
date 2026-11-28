@@ -1,14 +1,15 @@
 package scripts;
 
+import flixel.graphics.frames.FlxBitmapFont;
+import extensions.flixel.text.FlxBitmapTextExt;
+
 class PixelScoreText extends Script
 {
 
 	override public function create(){
 		playstate.healthBar.antialiasing = false;
-		playstate.scoreTxt.textField.antiAliasType = 0;
-		playstate.scoreTxt.textField.sharpness = 400;
+		playstate.scoreTxt.font = FlxBitmapFont.fromAngelCode(Paths.image("week6/weeb/pixelUI/vcrFontPixel"), Paths.file("week6/weeb/pixelUI/vcrFontPixel", "images", "fnt"));
 		playstate.scoreTxt.antialiasing = false;
-		playstate.scoreTxt.borderSize = 2;
 	}
 
 }

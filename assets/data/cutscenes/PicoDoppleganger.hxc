@@ -43,7 +43,7 @@ class PicoDoppleganger extends ScriptedCutscene
 
 		cigarette = new FlxSprite(0, 0);
 		cigarette.frames = Paths.getSparrowAtlas("week3/philly/erect/cigarette");
-		cigarette.animation.addByPrefix('cigarette spit', 'cigarette spit', 24, false);
+		cigarette.animation.addByPrefix("cigarette spit", "cigarette spit", 24, false);
 		cigarette.visible = false;
 
 		addEvent(0, first);
@@ -154,17 +154,18 @@ class PicoDoppleganger extends ScriptedCutscene
 
 	function end(){
 		if(!playerCigarette && fuckingDie){
-
-			playstate.unspawnNotes = playstate.unspawnNotes.filter(function(note){
-				return note.mustPress;
-			});
+			for(data in playstate.unspawnedNoteData){
+				if(!data.player){
+					data.tag = "autoplayIgnore";
+				}
+			}
 
 			if(playstate.vocalType == splitVocalTrack){
 				playstate.vocalsOther.volume = 0;
 			}
 
 			removeFromCharacterLayer(playerPico);
-			Utils.destroyWhenAvailable(opPico);
+			Utils.destroyWhenAvailable(playerPico);
 			boyfriend.visible = true;
 			next();
 		}

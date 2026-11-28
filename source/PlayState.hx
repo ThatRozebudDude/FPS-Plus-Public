@@ -1,5 +1,7 @@
 package;
 
+import flixel.graphics.frames.FlxBitmapFont;
+import extensions.flixel.text.FlxBitmapTextExt;
 import Chart.NoteDefinition;
 import flixel.util.typeLimit.OneOfTwo;
 import Chart.ChartFormat;
@@ -270,7 +272,7 @@ class PlayState extends MusicBeatState
 
 	public var stage:BaseStage;
 
-	public var scoreTxt:FlxTextExt;
+	public var scoreTxt:FlxBitmapTextExt;
 
 	public var ccText:SongCaptions;
 
@@ -602,9 +604,13 @@ class PlayState extends MusicBeatState
 		healthBarShader = new SplitBarShader(boyfriend.characterColor, dad.characterColor, 0.5, 5);
 		healthBar.shader = healthBarShader.shader;
 		
-		scoreTxt = new FlxTextExt(0, 687, 800, "", 20);
-		scoreTxt.setFormat(Paths.font("vcr"), 20, 0xFFFFFFFF, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, 0xFF000000);
-		scoreTxt.scrollFactor.set();
+		// scoreTxt = new FlxTextExt(0, 687, 800, "", 20);
+		// scoreTxt.setFormat(Paths.font("vcr"), 20, 0xFFFFFFFF, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, 0xFF000000);
+		// scoreTxt.scrollFactor.set();
+		// scoreTxt.screenCenter(X);
+
+		scoreTxt = new FlxBitmapTextExt(0, 687, "", FlxBitmapFont.fromAngelCode(Paths.image("ui/vcrFontOutline"), Paths.file("ui/vcrFontOutline", "images", "fnt")));
+		scoreTxt.fieldWidth = 800;
 		scoreTxt.screenCenter(X);
 
 		iconP1 = new HealthIcon(boyfriend.iconName, true);
@@ -1046,12 +1052,10 @@ class PlayState extends MusicBeatState
 		FlxG.sound.music.onComplete = endSongCutsceneCheck;
 
 		vocals.time = 0;
-		vocals.volume = 1;
 		vocals.play();
 
 		if(vocalType == splitVocalTrack){
 			vocalsOther.time = 0;
-			vocalsOther.volume = 1;
 			vocalsOther.play();
 		}
 
@@ -1093,6 +1097,7 @@ class PlayState extends MusicBeatState
 				vocalsOther.volume = 0;
 				vocalsOther.onComplete = function(){ vocalsOther.volume = 0; }
 				vocalsOther.play().pause();
+				vocalsOther.volume = 1;
 				FlxG.sound.list.add(vocalsOther);
 
 			case combinedVocalTrack:
@@ -1106,6 +1111,7 @@ class PlayState extends MusicBeatState
 		}
 
 		vocals.play().pause();
+		vocals.volume = 1;
 		FlxG.sound.list.add(vocals);
 		
 		unspawnedNoteData = chart.notes.copy();
@@ -1876,27 +1882,27 @@ class PlayState extends MusicBeatState
 
 			note.x = targetStrum.x + note.xOffset;
 
+			note.updateCanHit(Conductor.songPosition, songPlaybackSpeed);
+
 			if(note.tooLate){
 				if(!note.didTooLateAction){
 					noteMiss(note);
 					if(note.sustain != null){
 						note.sustain.countSustain = note.countNoteFunction(note);
 						note.sustain.breakComboOnDrop = note.breakComboFunction(note);
-						dropSustain(note.sustain);
+						dropSustain(note.sustain, false);
 					}
 					note.didTooLateAction = true;
 				}
 			}
 
-			if(Config.downscroll ? (note.y > targetStrum.y + note.height + 50) : (note.y < targetStrum.y - note.height - 50)){
-				if(note.tooLate || note.wasGoodHit){
-					note.active = false;
-					note.visible = false;
-					note.kill();
-				}
+			var disappearPosition:Float = (Config.downscroll ? (770) : (-50 - note.height));
+			if(note.sustain != null){ disappearPosition += note.sustain.height * (Config.downscroll ? 1 : -1); }
+			if(Config.downscroll ? (note.y > disappearPosition) : (note.y < disappearPosition) && (note.tooLate || note.wasGoodHit)){
+				if(note.sustain != null){ sustainsToDestroy.push(note.sustain); }
+				note.kill();
 			}
 
-			note.updateCanHit(Conductor.songPosition, songPlaybackSpeed);
 		});
 
 		noteSustains.forEachAlive(function(noteSustain:NoteSustain){
@@ -2364,7 +2370,6 @@ class PlayState extends MusicBeatState
 		for(sustain in sustainsToDestroy){
 			activeSustains.remove(sustain);
 			sustain.kill();
-			sustain = null;
 		}
 		sustainsToDestroy = [];
 	}
@@ -2413,7 +2418,7 @@ class PlayState extends MusicBeatState
 		}
 	}
 	
-	private function dropSustain(sustain:NoteSustain):Void{
+	private function dropSustain(sustain:NoteSustain, destroy:Bool = true):Void{
 		if(!songStarted){ return; } //Skip
 
 		if(sustain.mustPress){
@@ -2449,7 +2454,9 @@ class PlayState extends MusicBeatState
 			sustain.missCallback(sustain, dad);
 		}
 
-		sustainsToDestroy.push(sustain);
+		if(destroy){
+			sustainsToDestroy.push(sustain);
+		}
 	}
 
 	function noteMiss(note:Note):Void{
@@ -3199,6 +3206,8 @@ class PlayState extends MusicBeatState
 		if(Config.showAccuracy){
 			scoreTxt.text += " | Accuracy:" + Utils.truncateFloat(songStats.accuracy, 2) + "%";
 		}
+
+		scoreTxt.screenCenter(X);
 	}
 
 	public dynamic function ratingPopup(rating:String):Void{
