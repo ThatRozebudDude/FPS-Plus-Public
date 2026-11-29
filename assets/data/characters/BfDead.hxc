@@ -1,5 +1,7 @@
 package characters;
 
+import flixel.FlxG;
+
 class BfDead extends CharacterInfoBase
 {
 
@@ -15,8 +17,17 @@ class BfDead extends CharacterInfoBase
 		info.iconName = "bf";
 		info.facesLeft = true;
 		info.deathOffset.set(0, 25);
+
+		final doEasterEgg:Bool = FlxG.random.bool((1/4092) * 100);
+
+		if(doEasterEgg){
+			addByLabel("firstDeath", offset(), "Death Easter Egg Start", 24, loop(false));
+			addExtraData("deathSound", "gameOver/fnf_loss_sfx-bf-fakeout");
+		}
+		else{
+			addByLabel("firstDeath", offset(), "Death Start", 24, loop(false));
+		}
 		
-		addByLabel("firstDeath", offset(), "Death Start", 24, loop(false));
 		addByLabel("deathLoop", offset(), "Death Loop", 24, loop(true));
 		addByLabel("deathConfirm", offset(), "Death Confirm", 24, loop(false));
 
