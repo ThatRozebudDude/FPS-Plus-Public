@@ -177,8 +177,6 @@ class PlayState extends MusicBeatState
 
 	//Wacky input stuff=========================
 
-	//private var skipListener:Bool = false;
-
 	public var allowPlayerInput:Bool = true;
 
 	private var upTime:Int = 0;
@@ -208,8 +206,6 @@ class PlayState extends MusicBeatState
 
 	public var notes:FlxTypedGroup<Note>;
 	public var noteSustains:FlxTypedGroup<NoteSustain>;
-	//public var unspawnNotes:Array<Note> = [];
-	//public var unspawnSustains:Array<NoteSustain> = [];
 
 	static final NOTE_SPAWN_AHEAD_TIME:Float = 3000;
 	public var unspawnedNoteData:Array<NoteDefinition>;
@@ -488,15 +484,12 @@ class PlayState extends MusicBeatState
 		//Set the start point of the characters.
 		if((stage.useStartPoints && !stage.overrideBfStartPoints) || (!stage.useStartPoints && stage.overrideBfStartPoints)){
 			boyfriend.setPosition(stage.bfStart.x - ((boyfriend.getFrameWidth() * boyfriend.getScale().x)/2), stage.bfStart.y - (boyfriend.getFrameHeight() * boyfriend.getScale().y));
-			//trace("doing boyfriend start point");
 		}
 		if((stage.useStartPoints && !stage.overrideDadStartPoints) || (!stage.useStartPoints && stage.overrideDadStartPoints)){
 			dad.setPosition(stage.dadStart.x - ((dad.getFrameWidth() * dad.getScale().x)/2), stage.dadStart.y - (dad.getFrameHeight() * dad.getScale().y));
-			//trace("doing dad start point");
 		}
 		if((stage.useStartPoints && !stage.overrideGfStartPoints) || (!stage.useStartPoints && stage.overrideGfStartPoints)){
 			gf.setPosition(stage.gfStart.x - ((gf.getFrameWidth() * gf.getScale().x)/2), stage.gfStart.y - (gf.getFrameHeight() * gf.getScale().y));
-			//trace("doing gf start point");
 		}
 		
 		boyfriend.reposition();
@@ -533,7 +526,7 @@ class PlayState extends MusicBeatState
 
 		add(dadPos);
 		add(bfPos);
-	add(gfPos);
+		add(gfPos);
 
 		trace("dad: " + dadPos.x + ", " + dadPos.y);
 		trace("bf: " + bfPos.x + ", " + bfPos.y);
@@ -584,7 +577,6 @@ class PlayState extends MusicBeatState
 
 		defaultCamZoom = stage.startingZoom;
 		
-		// FlxG.camera.setScrollBounds(0, FlxG.width, 0, FlxG.height);
 		camGame.zoom = defaultCamZoom;
 
 		camGame.focusOn(camFollowFinal.getPosition());
@@ -602,11 +594,6 @@ class PlayState extends MusicBeatState
 		healthBar.screenCenter(X);
 		healthBarShader = new SplitBarShader(boyfriend.characterColor, dad.characterColor, 0.5, 5);
 		healthBar.shader = healthBarShader.shader;
-		
-		// scoreTxt = new FlxTextExt(0, 687, 800, "", 20);
-		// scoreTxt.setFormat(Paths.font("vcr"), 20, 0xFFFFFFFF, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, 0xFF000000);
-		// scoreTxt.scrollFactor.set();
-		// scoreTxt.screenCenter(X);
 
 		scoreTxt = new FlxBitmapTextExt(0, 687, "", FlxBitmapFont.fromAngelCode(Paths.image("ui/vcrFontOutline"), Paths.file("ui/vcrFontOutline", "images", "fnt")));
 		scoreTxt.fieldWidth = 800;
@@ -799,7 +786,6 @@ class PlayState extends MusicBeatState
 	}
 
 	function cutsceneCheck():Void{
-		//trace("in cutsceneCheck");
 		if(startCutscene != null && (startCutscenePlayOnce ? replayStartCutscene : true)){
 			if(!stage.instantStart){ countdownPreload(); }
 			add(startCutscene);
@@ -1561,7 +1547,6 @@ class PlayState extends MusicBeatState
 		}
 
 		resyncWindow = RESYNC_WINDOW_FINAL;
-		//trace("resyncing vocals");
 	}
 
 	public function pauseSongPlayback():Void {
@@ -1583,7 +1568,6 @@ class PlayState extends MusicBeatState
 	override public function update(elapsed:Float) {
 		if(invulnTime > 0){
 			invulnTime -= elapsed;
-			//trace(invulnTime);
 			if(invulnTime <= 0){
 				invuln = false;
 			}
@@ -1591,7 +1575,6 @@ class PlayState extends MusicBeatState
 
 		if(missTime > 0){
 			missTime -= elapsed;
-			//trace(missTime);
 			if(missTime <= 0){
 				canHit = false;
 			}
@@ -1905,7 +1888,6 @@ class PlayState extends MusicBeatState
 		});
 
 		noteSustains.forEachAlive(function(noteSustain:NoteSustain){
-			//var targetPosition:FlxPoint = noteSustain.mustPress ? (playerStrums.members[Math.floor(Math.abs(noteSustain.direction))].getMidpoint()) : (enemyStrums.members[Math.floor(Math.abs(noteSustain.direction))].getMidpoint());
 			final targetStrum:FlxSprite = noteSustain.mustPress ? (playerStrums.members[Math.floor(Math.abs(noteSustain.direction))]) : (enemyStrums.members[Math.floor(Math.abs(noteSustain.direction))]);
 			final scrollSpeed:Float = (Config.scrollSpeedOverride > 0 ? Config.scrollSpeedOverride : FlxMath.roundDecimal(chart.meta.scroll, 2)) * (noteSustain.mustPress ? scrollSpeedMultiplierPlayer : scrollSpeedMultiplierOpponent);
 
@@ -1930,8 +1912,6 @@ class PlayState extends MusicBeatState
 			}
 
 			noteSustain.x = targetStrum.x + (targetStrum.width/2) - (noteSustain.width/2) + noteSustain.xOffset;
-
-			//targetPosition.put();
 		});
 	}
 
@@ -2307,7 +2287,6 @@ class PlayState extends MusicBeatState
 
 		for(x in hitNotes){
 			goodNoteHit(x);
-			//playerStrums.members[x.direction].animation.play("confirm", true);
 		}
 	}
 
