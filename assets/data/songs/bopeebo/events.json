@@ -1,7 +1,7 @@
 {
 	"events": [
 		{
-			"tag": "camFocusDad;0;0",
+			"tag": "camFocus;dad;0;0",
 			"lane": 0,
 			"time": 0
 		},
@@ -16,7 +16,7 @@
 			"time": 0
 		},
 		{
-			"tag": "camFocusBf;0;0",
+			"tag": "camFocus;bf;0;0",
 			"lane": 0,
 			"time": 2400
 		},
@@ -26,12 +26,12 @@
 			"time": 4200
 		},
 		{
-			"tag": "camFocusDad;0;0",
+			"tag": "camFocus;dad;0;0",
 			"lane": 0,
 			"time": 4800
 		},
 		{
-			"tag": "camFocusBf;0;0",
+			"tag": "camFocus;bf;0;0",
 			"lane": 0,
 			"time": 7200
 		},
@@ -41,12 +41,12 @@
 			"time": 9000
 		},
 		{
-			"tag": "camFocusDad;0;0",
+			"tag": "camFocus;dad;0;0",
 			"lane": 0,
 			"time": 9600
 		},
 		{
-			"tag": "camFocusBf;0;0",
+			"tag": "camFocus;bf;0;0",
 			"lane": 0,
 			"time": 12000
 		},
@@ -56,12 +56,12 @@
 			"time": 13800
 		},
 		{
-			"tag": "camFocusDad;0;0",
+			"tag": "camFocus;dad;0;0",
 			"lane": 0,
 			"time": 14400
 		},
 		{
-			"tag": "camFocusBf;0;0",
+			"tag": "camFocus;bf;0;0",
 			"lane": 0,
 			"time": 16800
 		},
@@ -71,12 +71,12 @@
 			"time": 18600
 		},
 		{
-			"tag": "camFocusDad;0;0",
+			"tag": "camFocus;dad;0;0",
 			"lane": 0,
 			"time": 19200
 		},
 		{
-			"tag": "camFocusBf;0;0",
+			"tag": "camFocus;bf;0;0",
 			"lane": 0,
 			"time": 21600
 		},
@@ -86,12 +86,12 @@
 			"time": 23400
 		},
 		{
-			"tag": "camFocusDad;0;0",
+			"tag": "camFocus;dad;0;0",
 			"lane": 0,
 			"time": 24000
 		},
 		{
-			"tag": "camFocusBf;0;0",
+			"tag": "camFocus;bf;0;0",
 			"lane": 0,
 			"time": 26400
 		},
@@ -106,12 +106,12 @@
 			"time": 28500
 		},
 		{
-			"tag": "camFocusDad;0;0",
+			"tag": "camFocus;dad;0;0",
 			"lane": 0,
 			"time": 28800
 		},
 		{
-			"tag": "camFocusBf;0;0",
+			"tag": "camFocus;bf;0;0",
 			"lane": 0,
 			"time": 31200
 		},
@@ -121,12 +121,12 @@
 			"time": 33000
 		},
 		{
-			"tag": "camFocusDad;0;0",
+			"tag": "camFocus;dad;0;0",
 			"lane": 0,
 			"time": 33600
 		},
 		{
-			"tag": "camFocusBf;0;0",
+			"tag": "camFocus;bf;0;0",
 			"lane": 0,
 			"time": 36000
 		},
@@ -136,12 +136,12 @@
 			"time": 37800
 		},
 		{
-			"tag": "camFocusDad;0;0",
+			"tag": "camFocus;dad;0;0",
 			"lane": 0,
 			"time": 38400
 		},
 		{
-			"tag": "camFocusBf;0;0",
+			"tag": "camFocus;bf;0;0",
 			"lane": 0,
 			"time": 40800
 		},
@@ -151,22 +151,22 @@
 			"time": 42600
 		},
 		{
-			"tag": "camFocusDad;0;0",
+			"tag": "camFocus;dad;0;0",
 			"lane": 0,
 			"time": 43200
 		},
 		{
-			"tag": "camFocusBf",
+			"tag": "camFocus;bf",
 			"lane": 0,
 			"time": 45600
 		},
 		{
-			"tag": "camFocusDad;0;0",
+			"tag": "camFocus;dad;0;0",
 			"lane": 0,
 			"time": 48000
 		},
 		{
-			"tag": "camFocusBf;0;0",
+			"tag": "camFocus;bf;0;0",
 			"lane": 0,
 			"time": 50400
 		},
@@ -176,12 +176,12 @@
 			"time": 52200
 		},
 		{
-			"tag": "camFocusDad;0;0",
+			"tag": "camFocus;dad;0;0",
 			"lane": 0,
 			"time": 52800
 		},
 		{
-			"tag": "camFocusBf;0;0",
+			"tag": "camFocus;bf;0;0",
 			"lane": 0,
 			"time": 55200
 		},
@@ -191,12 +191,12 @@
 			"time": 57000
 		},
 		{
-			"tag": "camFocusDad;0;0",
+			"tag": "camFocus;dad;0;0",
 			"lane": 0,
 			"time": 57600
 		},
 		{
-			"tag": "camFocusBf;0;0",
+			"tag": "camFocus;bf;0;0",
 			"lane": 0,
 			"time": 60000
 		},
@@ -206,12 +206,12 @@
 			"time": 61800
 		},
 		{
-			"tag": "camFocusDad;0;0",
+			"tag": "camFocus;dad;0;0",
 			"lane": 0,
 			"time": 62400
 		},
 		{
-			"tag": "camFocusBf;0;0",
+			"tag": "camFocus;bf;0;0",
 			"lane": 0,
 			"time": 64800
 		},
@@ -226,12 +226,12 @@
 			"time": 66900
 		},
 		{
-			"tag": "camFocusDad;0;0",
+			"tag": "camFocus;dad;0;0",
 			"lane": 0,
 			"time": 67200
 		},
 		{
-			"tag": "camFocusBf;0;0",
+			"tag": "camFocus;bf;0;0",
 			"lane": 0,
 			"time": 69600
 		},
@@ -241,12 +241,12 @@
 			"time": 71400
 		},
 		{
-			"tag": "camFocusDad;0;0",
+			"tag": "camFocus;dad;0;0",
 			"lane": 0,
 			"time": 72000
 		},
 		{
-			"tag": "camFocusBf;0;0",
+			"tag": "camFocus;bf;0;0",
 			"lane": 0,
 			"time": 74400
 		},

@@ -6,17 +6,17 @@
 		{
 			"time": 0,
 			"lane": 0,
-			"tag": "camFocusBf;0;0"
+			"tag": "camFocus;bf;0;0"
 		},
 		{
 			"time": 2914,
 			"lane": 0,
-			"tag": "camFocusDad;0;0"
+			"tag": "camFocus;dad;0;0"
 		},
 		{
 			"time": 8400,
 			"lane": 0,
-			"tag": "camFocusBf;0;0"
+			"tag": "camFocus;bf;0;0"
 		},
 		{
 			"time": 13714.2857142857,
@@ -31,17 +31,17 @@
 		{
 			"time": 13885.7142857143,
 			"lane": 0,
-			"tag": "camFocusDad;0;0"
+			"tag": "camFocus;dad;0;0"
 		},
 		{
 			"time": 19371.4285714286,
 			"lane": 0,
-			"tag": "camFocusBf;0;0"
+			"tag": "camFocus;bf;0;0"
 		},
 		{
 			"time": 24685,
 			"lane": 0,
-			"tag": "camFocusDad;0;0"
+			"tag": "camFocus;dad;0;0"
 		},
 		{
 			"time": 24685.7142857143,
@@ -51,12 +51,12 @@
 		{
 			"time": 30171,
 			"lane": 0,
-			"tag": "camFocusBf;0;0"
+			"tag": "camFocus;bf;0;0"
 		},
 		{
 			"time": 35657,
 			"lane": 0,
-			"tag": "camFocusDad;0;0"
+			"tag": "camFocus;dad;0;0"
 		},
 		{
 			"time": 35657.1428571429,
@@ -66,12 +66,12 @@
 		{
 			"time": 41142,
 			"lane": 0,
-			"tag": "camFocusBf;0;0"
+			"tag": "camFocus;bf;0;0"
 		},
 		{
 			"time": 46628,
 			"lane": 0,
-			"tag": "camFocusDad;0;0"
+			"tag": "camFocus;dad;0;0"
 		},
 		{
 			"time": 46628.5714285714,
@@ -81,7 +81,7 @@
 		{
 			"time": 52114,
 			"lane": 0,
-			"tag": "camFocusBf;0;0"
+			"tag": "camFocus;bf;0;0"
 		},
 		{
 			"time": 57600,
@@ -96,27 +96,27 @@
 		{
 			"time": 57600,
 			"lane": 0,
-			"tag": "camFocusDad;0;0"
+			"tag": "camFocus;dad;0;0"
 		},
 		{
 			"time": 63085,
 			"lane": 0,
-			"tag": "camFocusBf;0;0"
+			"tag": "camFocus;bf;0;0"
 		},
 		{
 			"time": 68571,
 			"lane": 0,
-			"tag": "camFocusDad;0;0"
+			"tag": "camFocus;dad;0;0"
 		},
 		{
 			"time": 74057,
 			"lane": 0,
-			"tag": "camFocusBf;0;0"
+			"tag": "camFocus;bf;0;0"
 		},
 		{
 			"time": 79542,
 			"lane": 0,
-			"tag": "camFocusDad;0;0"
+			"tag": "camFocus;dad;0;0"
 		},
 		{
 			"time": 79542.8571428571,
@@ -131,7 +131,7 @@
 		{
 			"time": 85028,
 			"lane": 0,
-			"tag": "camFocusBf;0;0"
+			"tag": "camFocus;bf;0;0"
 		}
 	]
 }

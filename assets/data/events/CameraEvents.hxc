@@ -8,7 +8,11 @@ class CameraEvents extends Events
 
 	override function defineEvents() {
 		registerEvent({prefix: "camMove", eventFunction: camMove, executeAtStart: true, editor: {description: CAM_MOVE_DESC, arguments: [
-			{name: "X Position", type: "float", value: "0", step: 10}, {name: "Y Position", type: "float", value: "0", step: 10}, {name: "Time", type: "time", value: "1.9"}, {name: "Ease", type: "ease", value: "expoOut"}, {name: "Relative To Current Position", type: "bool", value: "false"}
+			{name: "X Position", type: "float", value: "0", step: 10}, 
+			{name: "Y Position", type: "float", value: "0", step: 10},
+			{name: "Time", type: "time", value: "1.9"},
+			{name: "Ease", type: "ease", value: "expoOut"},
+			{name: "Relative To Current Position", type: "bool", value: "false"}
 		]}});
 		registerEvent({prefix: "camZoom", eventFunction: camZoom, executeAtStart: true, editor: {description: CAM_ZOOM_DESC, arguments: [
 			{name: "Zoom", type: "float", value: "1"}, {name: "Time", type: "time", value: "4b"}, {name: "Ease", type: "ease", value: "quadInOut"}, {name: "Relative To Default Zoom", type: "bool", value: "true"}
@@ -28,7 +32,11 @@ class CameraEvents extends Events
 		]}});
 		
 		registerEvent({prefix: "camShake", eventFunction: camShake, editor: {description: CAM_SHAKE_DESC, arguments: [
-			{name: "Intensity", type: "float", value: "0.008", step: 0.001}, {name: "Frequency", type: "float", value: "0.042", step: 0.001}, {name: "Shake Time", type: "time", value: "1"}, {name: "Return Time", type: "time", value: "0.042", step: 0.001}, {name: "Ease", type: "ease", value: "linear"}
+			{name: "Intensity", type: "float", value: "0.008", step: 0.001},
+			{name: "Frequency", type: "float", value: "0.042", step: 0.001},
+			{name: "Shake Time", type: "time", value: "1"},
+			{name: "Return Time", type: "time", value: "0.042", step: 0.001},
+			{name: "Ease", type: "ease", value: "linear"}
 		]}});
 		registerEvent({prefix: "startCamShake", eventFunction: startCamShake, editor: {description: CAM_SHAKE_START_DESC, arguments: [
 			{name: "Intensity", type: "float", value: "0.008", step: 0.001}, {name: "Frequency", type: "float", value: "0.042", step: 0.001}, {name: "Ease", type: "ease", value: "linear"}
@@ -36,18 +44,23 @@ class CameraEvents extends Events
 		registerEvent({prefix: "endCamShake", eventFunction: endCamShake, editor: {description: CAM_SHAKE_END_DESC, arguments: [
 			{name: "Return Time", type: "time", value: "0.042", step: 0.001}, {name: "Ease", type: "ease", value: "linear"}
 		]}});
-		
-		registerEvent({prefix: "camFocusBf", eventFunction: camFocusBf, executeAtStart: true, editor: {description: CAM_FOCUS_BF_DESC, arguments: [
-			{name: "X Offset", type: "float", value: "0", step: 10}, {name: "Y Offset", type: "float", value: "0", step: 10}, {name: "Time", type: "time", value: "1.9"}, {name: "Ease", type: "ease", value: "expoOut"}
+
+		registerEvent({prefix: "camFocus", eventFunction: camFocus, executeAtStart: true, editor: {description: CAM_FOCUS_DESC, arguments: [
+			{name: "Character", type: "character", value: "bf"},
+			{name: "X Offset", type: "float", value: "0", step: 10},
+			{name: "Y Offset", type: "float", value: "0", step: 10},
+			{name: "Time", type: "time", value: "1.9"},
+			{name: "Ease", type: "ease", value: "expoOut"}
 		]}});
-		registerEvent({prefix: "camFocusDad", eventFunction: camFocusDad, executeAtStart: true, editor: {description: CAM_FOCUS_DAD_DESC, arguments: [
-			{name: "X Offset", type: "float", value: "0", step: 10}, {name: "Y Offset", type: "float", value: "0", step: 10}, {name: "Time", type: "time", value: "1.9"}, {name: "Ease", type: "ease", value: "expoOut"}
-		]}});
-		registerEvent({prefix: "camFocusGf", eventFunction: camFocusGf, executeAtStart: true, editor: {description: CAM_FOCUS_GF_DESC, arguments: [
-			{name: "X Offset", type: "float", value: "0", step: 10}, {name: "Y Offset", type: "float", value: "0", step: 10}, {name: "Time", type: "time", value: "1.9"}, {name: "Ease", type: "ease", value: "expoOut"}
-		]}});
-		registerEvent({prefix: "camFocusCenter", eventFunction: camFocusCenter, executeAtStart: true, editor: {description: CAM_FOCUS_CENTER_DESC, arguments: [
-			{name: "X Offset", type: "float", value: "0", step: 10}, {name: "Y Offset", type: "float", value: "0", step: 10}, {name: "Time", type: "time", value: "1.9"}, {name: "Ease", type: "ease", value: "expoOut"}
+
+		registerEvent({prefix: "camFocusBetween", eventFunction: camFocusBetween, executeAtStart: true, editor: {description: CAM_FOCUS_BETWEEN_DESC, arguments: [
+			{name: "Start", type: "character", value: "dad"},
+			{name: "End", type: "character", value: "bf"},
+			{name: "Lerp", type: "normalizedFloat", value: "0.5"},
+			{name: "X Offset", type: "float", value: "0", step: 10},
+			{name: "Y Offset", type: "float", value: "0", step: 10},
+			{name: "Time", type: "time", value: "1.9"},
+			{name: "Ease", type: "ease", value: "expoOut"}
 		]}});
 		
 		registerEvent({prefix: "toggleCamBop", eventFunction: toggleCamBop, executeAtStart: true, editor: {description: TOGGLE_CAM_BOP_DESC}});
@@ -137,20 +150,58 @@ class CameraEvents extends Events
 		var args = Events.getArgs(tag);
 		playstate.endCamShake(Events.parseTime(args[0]), Events.parseEase(args[1]));
 	}
-	
-	function camFocusBf(tag:String):Void{
+
+	function camFocus(tag:String):Void{
 		var args = Events.getArgs(tag);
-		playstate.camFocusBF(Events.parseFloat(args[0]), Events.parseFloat(args[1]), Events.parseTime(args[2]), Events.parseEase(args[3]));
+		switch(args[0]){
+			case "dad":
+				playstate.camFocusOpponent(Events.parseFloat(args[1]), Events.parseFloat(args[2]), Events.parseTime(args[3]), Events.parseEase(args[4]));
+			case "gf":
+				playstate.camFocusGF(Events.parseFloat(args[1]), Events.parseFloat(args[2]), Events.parseTime(args[3]), Events.parseEase(args[4]));
+			default:
+				playstate.camFocusBF(Events.parseFloat(args[1]), Events.parseFloat(args[2]), Events.parseTime(args[3]), Events.parseEase(args[4]));
+		}
 	}
-	
-	function camFocusDad(tag:String):Void{
+
+	function camFocusBetween(tag:String):Void{
 		var args = Events.getArgs(tag);
-		playstate.camFocusOpponent(Events.parseFloat(args[0]), Events.parseFloat(args[1]), Events.parseTime(args[2]), Events.parseEase(args[3]));
-	}
-	
-	function camFocusGf(tag:String):Void{
-		var args = Events.getArgs(tag);
-		playstate.camFocusGF(Events.parseFloat(args[0]), Events.parseFloat(args[1]), Events.parseTime(args[2]), Events.parseEase(args[3]));
+
+		var startPos:FlxPoint = FlxPoint.get();
+		var endPos:FlxPoint = FlxPoint.get();
+		var finalPos:FlxPoint = FlxPoint.get();
+
+		switch(args[0]){
+			case "dad":
+				startPos.x = playstate.getOpponentFocusPosition().x;
+				startPos.y = playstate.getOpponentFocusPosition().y;
+			case "gf":
+				startPos.x = playstate.getGfFocusPosition().x;
+				startPos.y = playstate.getGfFocusPosition().y;
+			default:
+				startPos.x = playstate.getBfFocusPosition().x;
+				startPos.y = playstate.getBfFocusPosition().y;
+		}
+
+		switch(args[1]){
+			case "dad":
+				endPos.x = playstate.getOpponentFocusPosition().x;
+				endPos.y = playstate.getOpponentFocusPosition().y;
+			case "gf":
+				endPos.x = playstate.getGfFocusPosition().x;
+				endPos.y = playstate.getGfFocusPosition().y;
+			default:
+				endPos.x = playstate.getBfFocusPosition().x;
+				endPos.y = playstate.getBfFocusPosition().y;
+		}
+
+		finalPos.x = FlxMath.lerp(startPos.x, endPos.x, Events.parseFloat(args[2]));
+		finalPos.y = FlxMath.lerp(startPos.y, endPos.y, Events.parseFloat(args[2]));
+
+		playstate.camMove(finalPos.x + Events.parseFloat(args[3]), finalPos.y + Events.parseFloat(args[4]), Events.parseTime(args[5]), Events.parseEase(args[6]), "center");
+
+		startPos.put();
+		endPos.put();
+		finalPos.put();
 	}
 	
 	function camFocusCenter(tag:String):Void{
@@ -184,10 +235,8 @@ class CameraEvents extends Events
 	final CAM_SHAKE_START_DESC:String = "Starts to shakes the game camera.";
 	final CAM_SHAKE_END_DESC:String = "Stops shaking the game camera.";
 
-	final CAM_FOCUS_BF_DESC:String = "Focuses the camera on BF.";
-	final CAM_FOCUS_DAD_DESC:String = "Focuses the camera on Dad.";
-	final CAM_FOCUS_GF_DESC:String = "Focuses the camera on GF.";
-	final CAM_FOCUS_CENTER_DESC:String = "Focuses the camera half way between BF and Dad.";
+	final CAM_FOCUS_DESC:String = "Focuses the camera on a character.";
+	final CAM_FOCUS_BETWEEN_DESC:String = "Focuses the camera at some point between two characters.";
 
 	final TOGGLE_CAM_BOP_DESC:String = "Toggles whether the camera automatically bops on beat.";
 	final TOGGLE_CAM_MOVEMENT_DESC:String = "Toggles whether the camera automatically focuses on BF or Dad based on hit sections.";

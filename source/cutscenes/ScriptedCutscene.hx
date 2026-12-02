@@ -227,13 +227,13 @@ class ScriptedCutscene extends FlxBasic
 		var foundCamEvent:Bool = false;
 		var removeFromEvents:Array<EventDefinition> = [];
 		for(event in PlayState.instance.eventList){
-			if(event.tag.startsWith("camFocusBf")){
+			if(event.tag.startsWith("camFocus;bf") #if BACKWARD_COMPATIBILITY || event.tag.startsWith("camFocusBf") #end){
 				foundCamEvent = true;
 				PlayState.instance.camFocusBF(0, 0, _time, _ease);
 				if(event.time == 0){ removeFromEvents.push(event); }
 				break;
 			}
-			else if(event.tag.startsWith("camFocusDad")){
+			else if(event.tag.startsWith("camFocus;dad") #if BACKWARD_COMPATIBILITY || event.tag.startsWith("camFocusDad") #end){
 				foundCamEvent = true;
 				PlayState.instance.camFocusOpponent(0, 0, _time, _ease);
 				if(event.time == 0){ removeFromEvents.push(event); }

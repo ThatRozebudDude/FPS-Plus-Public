@@ -307,10 +307,10 @@ class Chart
 
 					for(event in events.events){
 						if(event.time < secTime){
-							if(event.tag.startsWith("camFocusBf")){
+							if(event.tag.startsWith("camFocus;bf") || event.tag.startsWith("camFocusBf")){
 								prevFocus = true;
 							}
-							else if(event.tag.startsWith("camFocusDad")){
+							else if(event.tag.startsWith("camFocus;dad") || event.tag.startsWith("camFocusDad")){
 								prevFocus = false;
 							}
 							else if(event.tag.startsWith("camFocus")){
@@ -323,7 +323,7 @@ class Chart
 						events.events.push({
 							time: secTime,
 							lane: 0,
-							tag: "camFocus" + (section.mustHitSection ? "Bf" : "Dad")
+							tag: "camFocus;" + (section.mustHitSection ? "bf" : "dad")
 						});
 						doSort = true;
 					}
@@ -331,7 +331,7 @@ class Chart
 						events.events.push({
 							time: nextToggleTime,
 							lane: 0,
-							tag: "camFocus" + (section.mustHitSection ? "Bf" : "Dad")
+							tag: "camFocus;" + (section.mustHitSection ? "bf" : "dad")
 						});
 						doSort = true;
 					}

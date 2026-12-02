@@ -1,32 +1,32 @@
 {
 	"events": [
 		{
-			"tag": "camFocusBf",
+			"tag": "camFocus;bf",
 			"lane": 0,
 			"time": 0
 		},
 		{
-			"tag": "camFocusDad",
+			"tag": "camFocus;dad",
 			"lane": 0,
 			"time": 2666.66666666667
 		},
 		{
-			"tag": "camFocusBf",
+			"tag": "camFocus;bf",
 			"lane": 0,
 			"time": 8000
 		},
 		{
-			"tag": "camFocusDad",
+			"tag": "camFocus;dad",
 			"lane": 0,
 			"time": 13333.3333333333
 		},
 		{
-			"tag": "camFocusBf",
+			"tag": "camFocus;bf",
 			"lane": 0,
 			"time": 18666.6666666667
 		},
 		{
-			"tag": "camFocusDad",
+			"tag": "camFocus;dad",
 			"lane": 0,
 			"time": 24000
 		},
@@ -36,7 +36,7 @@
 			"time": 24000
 		},
 		{
-			"tag": "camFocusBf",
+			"tag": "camFocus;bf",
 			"lane": 0,
 			"time": 29333.3333333333
 		},
@@ -46,7 +46,7 @@
 			"time": 33333.3333333333
 		},
 		{
-			"tag": "camFocusDad",
+			"tag": "camFocus;dad",
 			"lane": 0,
 			"time": 34666.6666666667
 		},
@@ -56,12 +56,12 @@
 			"time": 34666.6666666667
 		},
 		{
-			"tag": "camFocusBf",
+			"tag": "camFocus;bf",
 			"lane": 0,
 			"time": 40000
 		},
 		{
-			"tag": "camFocusDad",
+			"tag": "camFocus;dad",
 			"lane": 0,
 			"time": 45333.3333333333
 		},
@@ -91,7 +91,7 @@
 			"time": 49833.3333333333
 		},
 		{
-			"tag": "camFocusBf",
+			"tag": "camFocus;bf",
 			"lane": 0,
 			"time": 50666.6666666667
 		},
@@ -136,7 +136,7 @@
 			"time": 56000
 		},
 		{
-			"tag": "camFocusDad",
+			"tag": "camFocus;dad",
 			"lane": 0,
 			"time": 56000
 		},
@@ -216,7 +216,7 @@
 			"time": 61000
 		},
 		{
-			"tag": "camFocusBf",
+			"tag": "camFocus;bf",
 			"lane": 0,
 			"time": 61333.3333333333
 		},
@@ -296,7 +296,7 @@
 			"time": 66583.3333333333
 		},
 		{
-			"tag": "camFocusDad",
+			"tag": "camFocus;dad",
 			"lane": 0,
 			"time": 66666.6666666667
 		},
@@ -306,37 +306,37 @@
 			"time": 66666.6666666667
 		},
 		{
-			"tag": "camFocusBf",
+			"tag": "camFocus;bf",
 			"lane": 0,
 			"time": 72000
 		},
 		{
-			"tag": "camFocusCenter;50;50",
+			"tag": "camFocusBetween;dad;bf;0.5;50;50",
 			"lane": 0,
 			"time": 77333.3333333333
 		},
 		{
-			"tag": "camFocusDad",
+			"tag": "camFocus;dad",
 			"lane": 0,
 			"time": 88000
 		},
 		{
-			"tag": "camFocusCenter;50;50",
+			"tag": "camFocusBetween;dad;bf;0.5;50;50",
 			"lane": 0,
 			"time": 93333.3333333333
 		},
 		{
-			"tag": "camFocusDad",
+			"tag": "camFocus;dad",
 			"lane": 0,
 			"time": 98666.6666666666
 		},
 		{
-			"tag": "camFocusBf",
+			"tag": "camFocus;bf",
 			"lane": 0,
 			"time": 104000
 		},
 		{
-			"tag": "camFocusDad",
+			"tag": "camFocus;dad",
 			"lane": 0,
 			"time": 109333.333333333
 		},
@@ -346,7 +346,7 @@
 			"time": 109333.333333333
 		},
 		{
-			"tag": "camFocusBf",
+			"tag": "camFocus;bf",
 			"lane": 0,
 			"time": 114666.666666667
 		},

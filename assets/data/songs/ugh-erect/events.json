@@ -6,7 +6,7 @@
 		{
 			"time": 0,
 			"lane": 0,
-			"tag": "camFocusDad;0;0"
+			"tag": "camFocus;dad;0;0"
 		},
 		{
 			"time": 44,
@@ -21,7 +21,7 @@
 		{
 			"time": 5647.05882352941,
 			"lane": 0,
-			"tag": "camFocusBf;0;0"
+			"tag": "camFocus;bf;0;0"
 		},
 		{
 			"time": 7057.09330628803,
@@ -46,7 +46,7 @@
 		{
 			"time": 11294.0588235294,
 			"lane": 0,
-			"tag": "camFocusDad;0;0"
+			"tag": "camFocus;dad;0;0"
 		},
 		{
 			"time": 11337.093306288,
@@ -66,7 +66,7 @@
 		{
 			"time": 16941.0588235294,
 			"lane": 0,
-			"tag": "camFocusBf;0;0"
+			"tag": "camFocus;bf;0;0"
 		},
 		{
 			"time": 16984.093306288,
@@ -111,12 +111,12 @@
 		{
 			"time": 22588.0588235294,
 			"lane": 0,
-			"tag": "camFocusDad;0;0"
+			"tag": "camFocus;dad;0;0"
 		},
 		{
 			"time": 23646.093306288,
 			"lane": 0,
-			"tag": "camFocusDad;320;-10"
+			"tag": "camFocus;dad;320;-10"
 		},
 		{
 			"time": 23690.093306288,
@@ -126,7 +126,7 @@
 		{
 			"time": 25411.0588235294,
 			"lane": 0,
-			"tag": "camFocusBf;0;0"
+			"tag": "camFocus;bf;0;0"
 		},
 		{
 			"time": 25454.093306288,
@@ -171,12 +171,12 @@
 		{
 			"time": 28279.0588235294,
 			"lane": 0,
-			"tag": "camFocusDad;0;0"
+			"tag": "camFocus;dad;0;0"
 		},
 		{
 			"time": 31057.093306288,
 			"lane": 0,
-			"tag": "camFocusDad;320;-10"
+			"tag": "camFocus;dad;320;-10"
 		},
 		{
 			"time": 31101.093306288,
@@ -211,7 +211,7 @@
 		{
 			"time": 33881.3874239351,
 			"lane": 0,
-			"tag": "camFocusBf;0;0"
+			"tag": "camFocus;bf;0;0"
 		},
 		{
 			"time": 33881.3874239351,
@@ -301,7 +301,7 @@
 		{
 			"time": 45176.0588235294,
 			"lane": 0,
-			"tag": "camFocusDad;0;0"
+			"tag": "camFocus;dad;0;0"
 		},
 		{
 			"time": 46940.093306288,
@@ -316,7 +316,7 @@
 		{
 			"time": 50823.0588235294,
 			"lane": 0,
-			"tag": "camFocusBf;0;0"
+			"tag": "camFocus;bf;0;0"
 		},
 		{
 			"time": 52587.093306288,
@@ -341,7 +341,7 @@
 		{
 			"time": 56469.093306288,
 			"lane": 0,
-			"tag": "camFocusDad;320;-10"
+			"tag": "camFocus;dad;320;-10"
 		},
 		{
 			"time": 56469.6227180527,
@@ -366,12 +366,12 @@
 		{
 			"time": 59294.0588235294,
 			"lane": 0,
-			"tag": "camFocusBf;0;0"
+			"tag": "camFocus;bf;0;0"
 		},
 		{
 			"time": 60704.093306288,
 			"lane": 0,
-			"tag": "camFocusDad;320;-10"
+			"tag": "camFocus;dad;320;-10"
 		},
 		{
 			"time": 60704.9168356998,
@@ -386,7 +386,7 @@
 		{
 			"time": 62117.0588235294,
 			"lane": 0,
-			"tag": "camFocusBf;0;0"
+			"tag": "camFocus;bf;0;0"
 		},
 		{
 			"time": 63528.093306288,
@@ -401,7 +401,7 @@
 		{
 			"time": 66351.093306288,
 			"lane": 0,
-			"tag": "camFocusDad;320;-10"
+			"tag": "camFocus;dad;320;-10"
 		},
 		{
 			"time": 66351.9756592292,
@@ -426,12 +426,12 @@
 		{
 			"time": 67764.0588235294,
 			"lane": 0,
-			"tag": "camFocusDad;0;0"
+			"tag": "camFocus;dad;0;0"
 		},
 		{
 			"time": 73057.8580121703,
 			"lane": 0,
-			"tag": "camFocusBf;0;0"
+			"tag": "camFocus;bf;0;0"
 		},
 		{
 			"time": 76234.093306288,

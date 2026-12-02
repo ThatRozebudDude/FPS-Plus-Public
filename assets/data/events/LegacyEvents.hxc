@@ -1,6 +1,8 @@
 package events;
 
 import flixel.FlxG;
+import flixel.math.FlxMath;
+import flixel.math.FlxPoint;
 
 //This is for backwards compatiblity with events that have basically been replaced with a newer version of themselves.
 
@@ -23,6 +25,19 @@ class LegacyEvents extends Events
 		registerEvent({prefix: "camBopBig", eventFunction: camBopBig, editor: {hidden: true}});
 
 		registerEvent({prefix: "hudVisible", eventFunction: hudVisible, editor: {hidden: true}});
+
+		registerEvent({prefix: "camFocusBf", eventFunction: camFocusBf, executeAtStart: true, editor: {hidden: true, arguments: [
+			{name: "X Offset", type: "float", value: "0", step: 10}, {name: "Y Offset", type: "float", value: "0", step: 10}, {name: "Time", type: "time", value: "1.9"}, {name: "Ease", type: "ease", value: "expoOut"}
+		]}});
+		registerEvent({prefix: "camFocusDad", eventFunction: camFocusDad, executeAtStart: true, editor: {hidden: true, arguments: [
+			{name: "X Offset", type: "float", value: "0", step: 10}, {name: "Y Offset", type: "float", value: "0", step: 10}, {name: "Time", type: "time", value: "1.9"}, {name: "Ease", type: "ease", value: "expoOut"}
+		]}});
+		registerEvent({prefix: "camFocusGf", eventFunction: camFocusGf, executeAtStart: true, editor: {hidden: true, arguments: [
+			{name: "X Offset", type: "float", value: "0", step: 10}, {name: "Y Offset", type: "float", value: "0", step: 10}, {name: "Time", type: "time", value: "1.9"}, {name: "Ease", type: "ease", value: "expoOut"}
+		]}});
+		registerEvent({prefix: "camFocusCenter", eventFunction: camFocusCenter, executeAtStart: true, editor: {hidden: true, arguments: [
+			{name: "X Offset", type: "float", value: "0", step: 10}, {name: "Y Offset", type: "float", value: "0", step: 10}, {name: "Time", type: "time", value: "1.9"}, {name: "Ease", type: "ease", value: "expoOut"}
+		]}});
 	}
 
 	function toggleCamMovement(tag:String):Void{
@@ -90,6 +105,27 @@ class LegacyEvents extends Events
 	function hudVisible(tag:String):Void{
 		var args = Events.getArgs(tag);
 		playstate.camHUD.visible = Events.parseBool(args[0]);
+	}
+
+	function camFocusBf(tag:String):Void{
+		var args = Events.getArgs(tag);
+		playstate.camFocusBF(Events.parseFloat(args[0]), Events.parseFloat(args[1]), Events.parseTime(args[2]), Events.parseEase(args[3]));
+	}
+	
+	function camFocusDad(tag:String):Void{
+		var args = Events.getArgs(tag);
+		playstate.camFocusOpponent(Events.parseFloat(args[0]), Events.parseFloat(args[1]), Events.parseTime(args[2]), Events.parseEase(args[3]));
+	}
+	
+	function camFocusGf(tag:String):Void{
+		var args = Events.getArgs(tag);
+		playstate.camFocusGF(Events.parseFloat(args[0]), Events.parseFloat(args[1]), Events.parseTime(args[2]), Events.parseEase(args[3]));
+	}
+	
+	function camFocusCenter(tag:String):Void{
+		var args = Events.getArgs(tag);
+		var pos:FlxPoint = new FlxPoint(FlxMath.lerp(playstate.getOpponentFocusPosition().x, playstate.getBfFocusPosition().x, 0.5), FlxMath.lerp(playstate.getOpponentFocusPosition().y, playstate.getBfFocusPosition().y, 0.5));
+		playstate.camMove(pos.x + Events.parseFloat(args[0]), pos.y + Events.parseFloat(args[1]), Events.parseTime(args[2]), Events.parseEase(args[3]), "center");
 	}
 
 }
