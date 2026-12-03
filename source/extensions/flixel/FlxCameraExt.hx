@@ -28,6 +28,7 @@ import shaders.CustomBlendShader;
 @:access(openfl.geom.ColorTransform)
 class FlxCameraExt extends FlxCamera
 {
+	
 	public static var hasKhronosExtension(get, never):Bool;
 	static function get_hasKhronosExtension(){
 		return OpenGLRenderer.__complexBlendsSupported ?? false;

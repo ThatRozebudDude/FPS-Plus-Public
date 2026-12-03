@@ -353,7 +353,7 @@ class PlayState extends MusicBeatState
 
 	public var metadata:Dynamic = null;
 
-	private var paused:Bool = false;
+	private var paused(default, set):Bool = false;
 	private var canPause:Bool = false;
 
 	public var arbitraryData:Map<String, Dynamic> = new Map<String, Dynamic>();
@@ -1880,7 +1880,7 @@ class PlayState extends MusicBeatState
 
 			var disappearPosition:Float = (Config.downscroll ? (770) : (-50 - note.height));
 			if(note.sustain != null){ disappearPosition += note.sustain.height * (Config.downscroll ? 1 : -1); }
-			if(Config.downscroll ? (note.y > disappearPosition) : (note.y < disappearPosition) && (note.tooLate || note.wasGoodHit)){
+			if((Config.downscroll ? (note.y > disappearPosition) : (note.y < disappearPosition)) && (note.didTooLateAction || note.wasGoodHit)){
 				if(note.sustain != null){ sustainsToDestroy.push(note.sustain); }
 				note.kill();
 			}
@@ -2577,6 +2577,8 @@ class PlayState extends MusicBeatState
 	override function stepHit(){
 		super.stepHit();
 
+		if(!songStarted){ return; }
+
 		if((Math.abs(FlxG.sound.music.time - (Conductor.songPosition)) > (resyncWindow * songPlaybackSpeed) || (vocalType != noVocalTrack && Math.abs(vocals.time - (Conductor.songPosition)) > (resyncWindow * songPlaybackSpeed))) && FlxG.sound.music.playing){
 			resyncVocals();
 		}
@@ -2587,8 +2589,6 @@ class PlayState extends MusicBeatState
 			}
 		}
 
-		//curStep is kinda weird, maybe I'll fix it at some point
-		//UPDATE: I FIXED IT!!!!!!!!
 		boyfriend.step(curStep);
 		dad.step(curStep);
 		gf.step(curStep);
@@ -2599,6 +2599,10 @@ class PlayState extends MusicBeatState
 
 	override function beatHit(){
 		super.beatHit();
+
+		managedSounds = managedSounds.filter(function(sound:FlxSound):Bool{ return sound != null; });
+
+		if(!songStarted){ return; }
 
 		if(camBopFrequency > 0 && (curBeat - camBopOffset) % camBopFrequency == 0 && autoCamBop){
 			uiBop();
@@ -2643,8 +2647,6 @@ class PlayState extends MusicBeatState
 		notes.forEachAlive(function(note:Note){ note.beat(curBeat); });
 		noteSustains.forEachAlive(function(sustain:NoteSustain){ sustain.beat(curBeat); });
 		for(script in scripts){ script.beat(curBeat); }
-
-		managedSounds = managedSounds.filter(function(sound:FlxSound):Bool{ return sound != null; });
 	}
 
 	public function executeEvent(tag:String):Void{
@@ -3383,6 +3385,14 @@ class PlayState extends MusicBeatState
 		health += amount * (amount > 0 ? Config.healthMultiplier : Config.healthDrainMultiplier);
 	}
 
+
+	function set_paused(value:Bool):Bool{
+		paused = value;
+		camGame.fxActive = !paused;
+		camOverlay.fxActive = !paused;
+		camHUD.fxActive = !paused;
+		return paused;
+	}
 }
 
 enum abstract VocalType(Int) {
