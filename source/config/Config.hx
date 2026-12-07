@@ -33,7 +33,7 @@ class Config
 	@configParam("showComboBreaks")			public static var showComboBreaks:Bool = false;
 	@configParam("showFPS")					public static var showFPS:Bool = false;
 	@configParam("useGPU")					public static var useGPU:Bool = true;
-	@configParam("extraCamMovement_2")		public static var extraCamMovement:Int = 0;
+	@configParam("extraCamMovement")		public static var extraCamMovement:Bool = true;
 	@configParam("camBopAmount")			public static var camBopAmount:Int = 0;
 	@configParam("showCaptions")			public static var showCaptions:Bool = true;
 	@configParam("showAccuracy")			public static var showAccuracy:Bool = true;
@@ -96,13 +96,15 @@ class Config
 
 		if(FlxG.save.data != null){
 			//Section for upgrading config settings from older versions to newer versions.
-			if(FlxG.save.data.extraCamMovement != null && FlxG.save.data.extraCamMovement_2 == null){
+			if(FlxG.save.data.extraCamMovement_2 != null){
 				trace("[Config] Fixing extraCamMovement");
-				if(FlxG.save.data.extraCamMovement){
-					FlxG.save.data.extraCamMovement_2 = 0;
+				if(FlxG.save.data.extraCamMovement_2 > 0){
+					FlxG.save.data.extraCamMovement = true;
+					FlxG.save.data.extraCamMovement_2 = null;
 				}
 				else{
-					FlxG.save.data.extraCamMovement_2 = 2;
+					FlxG.save.data.extraCamMovement = false;
+					FlxG.save.data.extraCamMovement_2 = null;
 				}
 			}
 

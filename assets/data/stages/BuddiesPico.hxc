@@ -26,7 +26,7 @@ class BuddiesPico extends BaseStage
 		useStartPoints = false;
 
 		cameraMovementEnabled = false;
-		extraCameraMovementAmount = 4;
+		extraCameraMovementAmount = 2;
 
 		cameraStartPosition = new FlxPoint(256/2, 256/2);
 

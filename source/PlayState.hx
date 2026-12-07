@@ -137,7 +137,7 @@ class PlayState extends MusicBeatState
 	private var shakeTween:FlxTween;
 	private var shakeReturnTween:FlxTween;
 	
-	public var camOffsetAmount:Float = 20;
+	public var camOffsetAmount:Float = 10;
 
 	#if BACKWARD_COMPATIBILITY public var autoCam:Bool = true; #end
 	public var autoZoom:Bool = true;
@@ -3118,11 +3118,7 @@ class PlayState extends MusicBeatState
 	}
 
 	public function changeCamOffset(_x:Float, _y:Float, ?_time:Null<Float>, ?_ease:Null<flixel.tweens.EaseFunction>){
-		if(Config.extraCamMovement == 2){ return; } //Don't allow for extra camera offsets if it's disabled in the config.
-		else if(Config.extraCamMovement == 1){ //Reduce extra cam motion if the user has the setting set to reduced.
-			_x = _x/2;
-			_y = _y/2;
-		}
+		if(!Config.extraCamMovement){ return; } //Don't allow for extra camera offsets if it's disabled in the config.
 
 		if(_time == null){ _time = defaultCameraOffsetTime; }
 		if(_ease == null){ _ease = defaultCameraOffsetEase; }

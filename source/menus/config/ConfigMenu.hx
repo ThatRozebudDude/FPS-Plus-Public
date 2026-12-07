@@ -115,7 +115,7 @@ class ConfigMenu extends FlxUIStateExt
 	var showComboBreaksValue:Bool;
 	var showFPSValue:Bool;
 	var useGPUValue:Bool;
-	var extraCamMovementValue:Int;
+	var extraCamMovementValue:Bool;
 	var camBopAmountValue:Int;
 	final camBopAmountTypes:Array<String> = ["on", "reduced", "off"];
 	var showCaptionsValue:Bool;
@@ -862,23 +862,14 @@ class ConfigMenu extends FlxUIStateExt
 
 
 
-		var extraCamStuff = new ConfigOption("Dynamic Camera", camBopAmountTypes[extraCamMovementValue], "Moves the camera when hitting notes.\nReduced cuts the movement in half.");
+		var extraCamStuff = new ConfigOption("Dynamic Camera", genericOnOff[extraCamMovementValue?0:1], "Moves the camera when hitting notes.");
 		extraCamStuff.optionUpdate = function(){
-			if (pressRight) {
+			if (pressRight || pressLeft || pressAccept) {
 				FlxG.sound.play(Paths.sound("scrollMenu"));
-				extraCamMovementValue += 1;
-			}
-			else if(pressLeft){
-				FlxG.sound.play(Paths.sound("scrollMenu"));
-				extraCamMovementValue -= 1;
+				extraCamMovementValue = !extraCamMovementValue;
 			}
 
-			if (extraCamMovementValue > 2)
-				extraCamMovementValue = 0;
-			if (extraCamMovementValue < 0)
-				extraCamMovementValue = 2;
-
-			extraCamStuff.setting = camBopAmountTypes[extraCamMovementValue];
+			extraCamStuff.setting = genericOnOff[extraCamMovementValue?0:1];
 		};
 
 
