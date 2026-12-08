@@ -83,6 +83,7 @@ class Note extends FlxSprite
 		tooLate = false;
 		didTooLateAction = false;
 		sustain = null;
+		hitRegion = {sick: DEFAULT_SICK_REGION, good: DEFAULT_GOOD_REGION, bad: DEFAULT_BAD_REGION, shit: DEFAULT_SHIT_REGION};
 		clipRect = null;
 		visible = true;
 		angle = 0;
