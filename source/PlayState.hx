@@ -237,6 +237,7 @@ class PlayState extends MusicBeatState
 
 	public var health:Float = 1;
 	public var healthLerp:Float = 1;
+	public var canDie:Bool = true;
 	#if BACKWARD_COMPATIBILITY public var healthAdjustOverride:Null<Float> = null; #end
 	public var deathCharacterOverride:Null<String> = null;
 
@@ -1757,11 +1758,14 @@ class PlayState extends MusicBeatState
 		//FlxG.watch.addQuick("totalBeats: ", totalBeats);
 
 		// RESET = Quick Game Over Screen
-		if(Binds.justPressed("killbind") && songStarted){
+		if(Binds.justPressed("killbind") && songStarted && canDie){
 			health = 0;
 		}
 
-		if(health <= 0){ gameOver(); }
+		if(health <= 0){ 
+			health = 0;
+			if(canDie){ gameOver(); }
+		}
 		if(deathCharacterOverride != null){ deathCharacterOverride = null; }
 
 		if(startedCountdown){
