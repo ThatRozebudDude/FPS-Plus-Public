@@ -268,11 +268,11 @@ def processEvents(data, diff:str) -> str:
 
 				match focusedCharacter:
 						case 0 | "0":
-							tag[0] += "camFocusBf;"
+							tag[0] += "camFocus;bf;"
 						case 1 | "1":
-							tag[0] += "camFocusDad;"
+							tag[0] += "camFocus;dad;"
 						case 2 | "2":
-							tag[0] += "camFocusGf;"
+							tag[0] += "camFocus;gf;"
 
 				x = 0
 				y = 0
