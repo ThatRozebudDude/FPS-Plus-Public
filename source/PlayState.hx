@@ -1658,23 +1658,11 @@ class PlayState extends MusicBeatState
 			switchState(new PlayState());
 		}
 
-		/*if(FlxG.keys.anyJustPressed([P])){
-			trace(getBfFocusPosition());
-		}
-
-		if(FlxG.keys.anyJustPressed([O])){
-			trace(getOpponentFocusPosition());
-		}
-
-		if(FlxG.keys.anyJustPressed([I])){
-			trace(getGfFocusPosition());
-		}*/
-
 		if(health > 2){ health = 2; }
 
 		if(healthLerp != health){
 			//Designed to be roughly equivalent to Utils.fpsAdjustedLerp(healthLerp, health, 0.07, 600),
-			//which is roughly equivalent to Utils.fpsAdjustedLerpOld(healthLerp, health, 0.7) at the performance I got when I implemented with smoother health bar.
+			//which is roughly equivalent to Utils.fpsAdjustedLerpOld(healthLerp, health, 0.7) at the performance I got when I implemented the smoother health bar.
 			healthLerp = Utils.fpsAdjustedLerp(healthLerp, health, 0.516, 60, true);
 		}
 
@@ -1755,8 +1743,6 @@ class PlayState extends MusicBeatState
 			camGame.zoom = defaultCamZoom + camGameZoomAdjust;
 		}
 
-		//FlxG.watch.addQuick("totalBeats: ", totalBeats);
-
 		// RESET = Quick Game Over Screen
 		if(Binds.justPressed("killbind") && songStarted && canDie){
 			health = 0;
@@ -1774,18 +1760,6 @@ class PlayState extends MusicBeatState
 		}
 
 		sustainCheck(elapsed);
-
-		// playerCovers.forEach(function(cover:NoteHoldCover) {
-		// 	if(!playerNotesInRange[cover.noteDirection] && cover.visible && cover.animation.curAnim.name != "end"){
-		// 		cover.end(false);
-		// 	}
-		// });
-
-		// enemyCovers.forEach(function(cover:NoteHoldCover) {
-		// 	if(!opponentNotesInRange[cover.noteDirection] && cover.visible && cover.animation.curAnim.name != "end"){
-		// 		cover.end(false);
-		// 	}
-		// });
 
 		#if debug
 		if (FlxG.keys.justPressed.ONE)
