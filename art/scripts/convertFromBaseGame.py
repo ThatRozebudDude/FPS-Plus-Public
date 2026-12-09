@@ -184,6 +184,9 @@ def processChart(data, meta, diff:str, extraInfo:ExtraInfo) -> str:
 				case "censor":
 					tag = "animSet;censor"
 
+				case "noanim":
+					tag = "noAnim"
+
 				case _:
 					debugPrint("Case for note type \"" + note["k"] + "\" not handled.")
 					tag = note["k"]
