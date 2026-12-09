@@ -1,9 +1,9 @@
 package graphics;
 
+import extensions.flixel.addons.effects.FlxSkewedSpriteExt;
 import flixel.math.FlxMath;
 import flixel.FlxG;
 import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
-import flixel.addons.effects.FlxSkewedSprite;
 import flixel.FlxCamera;
 import flixel.FlxObject;
 import flixel.FlxSprite;
@@ -23,10 +23,12 @@ https://github.com/FunkinCrew/funkin.assets/blob/develop/preload/scripts/stages/
 class PerspectiveSkewSprite extends FlxTypedSpriteGroup<FlxSprite>
 {
 	
-	public var sprite:FlxSkewedSprite;
+	public var sprite:FlxSkewedSpriteExt;
 
 	public var bottomObj:FlxObject;
 	public var topObj:FlxObject;
+
+	public var verticalSkew:Bool = false;
 
 	public var referenceCamera:FlxCamera = null;
 
@@ -39,7 +41,7 @@ class PerspectiveSkewSprite extends FlxTypedSpriteGroup<FlxSprite>
 		debugDraw = _debugDraw;
 		super(0, 0);
 
-		sprite = new FlxSkewedSprite();
+		sprite = new FlxSkewedSpriteExt();
 		sprite.matrixExposed = true;
 		sprite.antialiasing = true;
 		add(sprite);
@@ -100,20 +102,36 @@ class PerspectiveSkewSprite extends FlxTypedSpriteGroup<FlxSprite>
 			topVis.setPosition(correctedTop.x, correctedTop.y);
 		}
 
-		var distX = correctedTop.x - correctedBottom.x;
-		var distY = correctedTop.y - (correctedBottom.y - sprite.height);
+		if(!verticalSkew){
+			var distX = correctedTop.x - correctedBottom.x;
+			var distY = correctedTop.y - (correctedBottom.y - sprite.height);
+	
+			// (is there a much more elegant/better way to do this?? idk) this is pure eyeballing
+			sprite.transformMatrix.a = 1;
+			sprite.transformMatrix.b = 0;
+			sprite.transformMatrix.c = -(distX / sprite.height);
+			sprite.transformMatrix.d = 1 - (distY / sprite.height);
+			sprite.transformMatrix.tx = distX / 2;
+			sprite.transformMatrix.ty = distY / 2;
+	
+			// move sprite to be aligned to the bottom object
+			sprite.x = correctedBottom.x - sprite.width/2;
+			sprite.y = correctedBottom.y - sprite.height;
+		}
+		else{ //Thank you fabs
+			var distX:Float = correctedTop.x - correctedBottom.x;
+			var distY:Float = correctedTop.y - correctedBottom.y;
 
-		// (is there a much more elegant/better way to do this?? idk) this is pure eyeballing
-		sprite.transformMatrix.a = 1;
-		sprite.transformMatrix.b = 0;
-		sprite.transformMatrix.c = -(distX / sprite.height);
-		sprite.transformMatrix.d = 1 - (distY / sprite.height);
-		sprite.transformMatrix.tx = distX / 2;
-		sprite.transformMatrix.ty = distY / 2;
+			sprite.transformMatrix.a = -(distX / sprite.width);
+			sprite.transformMatrix.b = -(distY / sprite.width);
+			sprite.transformMatrix.c = 0;
+			sprite.transformMatrix.d = 1;
+			sprite.transformMatrix.tx = distX / 2;
+			sprite.transformMatrix.ty = distY / 2;
 
-		// move sprite to be aligned to the bottom object
-		sprite.x = correctedBottom.x - sprite.width/2;
-		sprite.y = correctedBottom.y - sprite.height;
+			sprite.x = correctedBottom.x - sprite.width / 2;
+			sprite.y = correctedBottom.y - sprite.height / 2;
+		}
 
 		correctedBottom.put();
 		correctedTop.put();
@@ -125,16 +143,26 @@ class PerspectiveSkewSprite extends FlxTypedSpriteGroup<FlxSprite>
 	}
 
 	/**
-	 * Returns the scroll factor based on a Y value across the object. Useful for positioning objects across the sprite.
+	 * Returns the scroll factor based on a position value across the object. Useful for positioning objects across the sprite.
 	 */
-	public function getScrollFactorFromPosition(referenceY:Float, lockToBounds:Bool = true):FlxPoint{
-		if(referenceY <= topObj.y && lockToBounds){
-			return FlxPoint.get(topObj.scrollFactor.x, topObj.scrollFactor.y);
+	public function getScrollFactorFromPosition(referencePos:Float, lockToBounds:Bool = true):FlxPoint{
+		if(!verticalSkew){
+			if(referencePos <= topObj.y && lockToBounds){
+				return FlxPoint.get(topObj.scrollFactor.x, topObj.scrollFactor.y);
+			}
+			else if(referencePos >= bottomObj.y && lockToBounds){
+				return FlxPoint.get(bottomObj.scrollFactor.x, bottomObj.scrollFactor.y);
+			}
 		}
-		else if(referenceY >= bottomObj.y && lockToBounds){
-			return FlxPoint.get(bottomObj.scrollFactor.x, bottomObj.scrollFactor.y);
+		else{
+			if(referencePos <= topObj.x && lockToBounds){
+				return FlxPoint.get(topObj.scrollFactor.x, topObj.scrollFactor.y);
+			}
+			else if(referencePos >= bottomObj.x && lockToBounds){
+				return FlxPoint.get(bottomObj.scrollFactor.x, bottomObj.scrollFactor.y);
+			}
 		}
-		final lerp:Float = FlxMath.remapToRange(referenceY, topObj.y, bottomObj.y, 0, 1);
+		final lerp:Float = FlxMath.remapToRange(referencePos, !verticalSkew ? topObj.y : topObj.x, !verticalSkew ? bottomObj.y : bottomObj.x, 0, 1);
 		return FlxPoint.get(FlxMath.lerp(topObj.scrollFactor.x, bottomObj.scrollFactor.x, lerp), FlxMath.lerp(topObj.scrollFactor.y, bottomObj.scrollFactor.y, lerp));
 	}
 

@@ -1,5 +1,9 @@
 package extensions.flixel;
 
+import flixel.util.FlxColorTransformUtil;
+import flixel.graphics.tile.FlxDrawTrianglesItem;
+import flixel.math.FlxPoint;
+import flixel.graphics.tile.FlxDrawTrianglesItem.DrawData;
 import animate.internal.RenderTexture;
 import flixel.FlxCamera;
 import flixel.FlxG;
@@ -207,6 +211,86 @@ class FlxCameraExt extends FlxCamera
 		//__angleMatrix.translate(x, y); //EVIL!
 		__angleMatrix.scale(FlxG.scaleMode.scale.x, FlxG.scaleMode.scale.y);
 		return __angleMatrix;
+	}
+
+	@:privateAccess
+	override public function drawTriangles(graphic:FlxGraphic, vertices:DrawData<Float>, indices:DrawData<Int>, uvtData:DrawData<Float>, ?colors:DrawData<Int>, ?position:FlxPoint, ?blend:BlendMode, repeat:Bool = false, smoothing:Bool = false, ?transform:ColorTransform, ?shader:FlxShader):Void{
+		if (FlxG.renderBlit){
+			if (position == null){
+				position = FlxCamera.renderPoint.set();
+			}
+
+			_bounds.copyFrom(__get__bounds()); 
+
+			var verticesLength:Int = vertices.length;
+			var currentVertexPosition:Int = 0;
+
+			var tempX:Float, tempY:Float;
+			var i:Int = 0;
+			var bounds = FlxCamera.renderRect.set();
+			FlxCamera.drawVertices.splice(0, FlxCamera.drawVertices.length);
+
+			while (i < verticesLength){
+				tempX = position.x + vertices[i];
+				tempY = position.y + vertices[i + 1];
+
+				FlxCamera.drawVertices[currentVertexPosition++] = tempX;
+				FlxCamera.drawVertices[currentVertexPosition++] = tempY;
+
+				if (i == 0){
+					bounds.set(tempX, tempY, 0, 0);
+				}
+				else{
+					FlxDrawTrianglesItem.inflateBounds(bounds, tempX, tempY);
+				}
+
+				i += 2;
+			}
+
+			position.putWeak();
+
+			if (!_bounds.overlaps(bounds)){
+				FlxCamera.drawVertices.splice(FlxCamera.drawVertices.length - verticesLength, verticesLength);
+			}
+			else{
+				FlxCamera.trianglesSprite.graphics.clear();
+				FlxCamera.trianglesSprite.graphics.beginBitmapFill(graphic.bitmap, null, repeat, smoothing);
+				FlxCamera.trianglesSprite.graphics.drawTriangles(FlxCamera.drawVertices, indices, uvtData);
+				FlxCamera.trianglesSprite.graphics.endFill();
+
+				// TODO: check this block of code for cases, when zoom < 1 (or initial zoom?)...
+				if (_useBlitMatrix){
+					_helperMatrix.copyFrom(_blitMatrix);
+				}
+				else{
+					_helperMatrix.identity();
+					_helperMatrix.translate(-viewMarginLeft, -viewMarginTop);
+				}
+
+				buffer.draw(FlxCamera.trianglesSprite, _helperMatrix, transform);
+
+				#if FLX_DEBUG
+				if (FlxG.debugger.drawDebug){
+					var gfx:Graphics = FlxSpriteUtil.flashGfx;
+					gfx.clear();
+					gfx.lineStyle(1, FlxColor.BLUE, 0.5);
+					gfx.drawTriangles(drawVertices, indices);
+					buffer.draw(FlxSpriteUtil.flashGfxSprite, _helperMatrix);
+				}
+				#end
+				// End of TODO...
+			}
+
+			bounds.put();
+		}
+		else{
+			_bounds.copyFrom(__get__bounds());
+			final isColored = (colors != null && colors.length != 0) || (transform != null && FlxColorTransformUtil.hasRGBMultipliers(transform));
+			final hasColorOffsets = (transform != null && FlxColorTransformUtil.hasRGBAOffsets(transform));
+
+			final drawItem = startTrianglesBatch(graphic, smoothing, isColored, blend, hasColorOffsets, shader);
+			drawItem.addTriangles(vertices, indices, uvtData, colors, position, _bounds, transform);
+		}
 	}
 	
 }
