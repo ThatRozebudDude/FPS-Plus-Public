@@ -757,6 +757,9 @@ class PlayState extends MusicBeatState
 
 		Note.defaultSkin = uiSkinNames.note;
 
+		generateStaticArrows(0);
+		generateStaticArrows(1);
+
 		generateComboPopup();
 		generateSong();
 
@@ -858,8 +861,7 @@ class PlayState extends MusicBeatState
 		iconP2.visible = true;
 		scoreTxt.visible = true;
 
-		generateStaticArrows(0);
-		generateStaticArrows(1);
+		playStaticArrowEntrance();
 
 		Conductor.songPosition = (sectionStart ? sectionStartTime : 0) - (Conductor.getCrotchetMs() * 5);
 
@@ -1022,8 +1024,7 @@ class PlayState extends MusicBeatState
 		iconP2.visible = true;
 		scoreTxt.visible = true;
 
-		generateStaticArrows(0, true);
-		generateStaticArrows(1, true);
+		playStaticArrowEntrance(true);
 
 		executeEventsAtStart();
 		startSong();
@@ -1273,7 +1274,7 @@ class PlayState extends MusicBeatState
 	}
 
 	//player 1 is player, player 0 is opponent
-	public function generateStaticArrows(player:Int, ?instant:Bool = false, ?skin:String):Void{
+	public function generateStaticArrows(player:Int, ?skin:String):Void{
 		if(skin == null){ 
 			if(player == 0){ skin = uiSkinNames.opponentNotes; }
 			else{ skin = uiSkinNames.playerNotes; }
@@ -1356,12 +1357,7 @@ class PlayState extends MusicBeatState
 			}
 
 			babyArrow.y -= babyArrow.height/2;
-
-			if(!instant){
-				babyArrow.y -= 10;
-				babyArrow.alpha = 0;
-				tweenManager.tween(babyArrow, {y: babyArrow.y + 10, alpha: 1}, 1, {ease: FlxEase.circOut, startDelay: 0.5 + (0.2 * i)});
-			}
+			babyArrow.alpha = 0;
 
 			babyArrow.animation.onFrameChange.add(function(name:String, frame:Int, index:Int) {
 				if(frame == 0){
@@ -1415,6 +1411,29 @@ class PlayState extends MusicBeatState
 		}
 	}
 
+	public function playStaticArrowEntrance(instant:Bool = false):Void{
+		if(!instant){
+			for(i in 0...playerStrums.members.length){
+				playerStrums.members[i].y -= 10;
+				playerStrums.members[i].alpha = 0;
+				tweenManager.tween(playerStrums.members[i], {y: playerStrums.members[i].y + 10, alpha: 1}, 1, {ease: FlxEase.circOut, startDelay: 0.5 + (0.2 * i)});
+			}
+			for(i in 0...enemyStrums.members.length){
+				enemyStrums.members[i].y -= 10;
+				enemyStrums.members[i].alpha = 0;
+				tweenManager.tween(enemyStrums.members[i], {y: enemyStrums.members[i].y + 10, alpha: 1}, 1, {ease: FlxEase.circOut, startDelay: 0.5 + (0.2 * i)});
+			}
+		}
+		else{
+			for(i in 0...playerStrums.members.length){
+				playerStrums.members[i].alpha = 1;
+			}
+			for(i in 0...enemyStrums.members.length){
+				enemyStrums.members[i].alpha = 1;
+			}
+		}
+	}
+
 	public function generateComboPopup(?skin:String):Void{
 		if(skin == null){ skin = uiSkinNames.comboPopup; }
 
@@ -1461,29 +1480,35 @@ class PlayState extends MusicBeatState
 			comboUiGroup.remove(comboPopup);
 			comboPopup.destroy();
 		});
+		comboUiGroup.clear();
 		
 		playerStrums.forEachAlive(function(strum){
 			playerStrums.remove(strum);
 			strum.destroy();
 		});
+		playerStrums.clear();
 
 		playerCovers.forEachAlive(function(cover){
 			playerCovers.remove(cover);
 			cover.destroy();
 		});
+		playerCovers.clear();
 
 		enemyStrums.forEachAlive(function(strum){
 			enemyStrums.remove(strum);
 			strum.destroy();
 		});
+		enemyStrums.clear();
 
 		enemyCovers.forEachAlive(function(cover){
 			enemyCovers.remove(cover);
 			cover.destroy();
 		});
+		enemyCovers.clear();
 
-		generateStaticArrows(0, true, skin);
-		generateStaticArrows(1, true, skin);
+		generateStaticArrows(0, skin);
+		generateStaticArrows(1, skin);
+		playStaticArrowEntrance(true);
 		generateComboPopup(skin);
 	}
 
