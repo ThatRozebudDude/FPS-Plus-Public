@@ -3308,7 +3308,7 @@ class PlayState extends MusicBeatState
 	}
 
 	override function onFocusLost(){
-		if(!paused && Config.tabOutPause){
+		if(!paused && Config.tabOutPause && !inCutscene){
 			paused = true;
 			openPauseScreen(true);
 		}
