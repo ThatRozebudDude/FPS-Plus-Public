@@ -2,7 +2,7 @@
 
 There are a few things to keep in mind when working with HScript classes. You can read [the Limitations section of the HScript README](https://github.com/HaxeFoundation/hscript?tab=readme-ov-file#limitations) and [the Abilities and Limitations of Scripted Classes section of Polymod's Scripted Classes documentation](https://polymod.io/docs/scripted-classes/) for a basic rundown of what is and isn't allowed with scripted classes. 
 
-Additionally, the scripted class *are not namespaced*, meaning if you define the class `Boyfriend` as a freeplay character and also define `Boyfriend` as a character select character it will only be able to find one of them despite them being separated into different locations. Each class needs a unique name like `BoyfriendFreeplay` and `BoyfriendCharacterSelect`. Keep the class names descriptive.
+Additionally, scripted classes cannot have the same class name if they are in the same package. This means you cannot have 2 characters that are named `Boyfriend` but you can have a character named `Boyfriend` and a Freeplay DJ named `Boyfriend` as they are in different packages.
 
 ## ScriptingUtil
 

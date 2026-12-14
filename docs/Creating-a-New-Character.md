@@ -2,7 +2,7 @@
 
 First you need to create a new file in `data/characters/` called `{ClassName}.hxc`. Technically the file can be named whatever you want as the class name is defined in the script but keeping the name consistent makes it easier to keep track of. 
 
-At the top of the file you need to define the class with `class {ClassName} extends CharacterInfoBase`. Inside the class you need to create a constructor with `public function new()` where you define the character info. Don't forget to call `super()`.
+At the top of the file you need add the class to the character package with `package characters;`. Then you need to define the class with `class {ClassName} extends CharacterInfoBase`. Inside the class you need to create a constructor with `public function new()` where you define the character info. Don't forget to call `super()`.
 
 ## Basic Character Info
 
@@ -85,6 +85,7 @@ That is all you really need to know to set up a basic character, however there a
 
 - `healthColor`: The color of this character's side of the health bar. By default the health bar will be red and green depending on whether the character is the player or not but this overrides that. 
 - `idleSequence`: An array of animation names that will play in order when the character does their idle dance. Characters like GF and the Spooky Kids use this for their left and right idles but you can have as many as you want.
+- `bopFrequency`: Adjusts how often the character plays their idle. If not assigned it will be every other beat `(2)` for player characters or every beat `(1)` for speaker characters.
 - `focusOffset`: An FlxPoint that adds an offset from the center of a character when the camera focuses on them. The `x` value is multipled by -1 when on the player's side.
 - `deathOffset`: An FlxPoint that adds an offset from the center of a character when the camera moves towards them on the death screen.
 - `functions`: A set of functions that you can define that will be called at certain times. There will be more information about these in the **Advanced Character Scripting** section.
@@ -154,10 +155,20 @@ The character info has a field called `functions` which is an object containing 
 - `songStart(character)`: This is run once the song starts playing.
 - `songEnd(character)`: This is run once the song finishes playing.
 - `noteHit(character, note)`: This is run when a character hits a note.
-    - `note`: The note object that was just hit.
-- `noteMiss(character, direction, countedMiss)`: This is run when exiting `PlayState`.
-    - `direction`: The direction that the player missed in as an integer.
-    - `countedMiss`: A boolean that will be `true` if the miss was counted or `false` if it wasn't (for things like wrong taps).
+	- `note`: The note object that was just hit.
+- `noteMiss(character, note, countedMiss)`: This is run when a character misses a note.
+	- `note`: The note object that was just missed.
+	- `countedMiss`: A boolean that will be `true` if the miss gets counted and breaks your combo  or `false` if it doesn't.
+- `sustainHit(character, sustain)`: This is run evey step when a character is holding a sustain.
+	- `sustain`: The note sustain object that was just hit.
+- `sustainMiss(character, sustain, countedMiss)`: This is run when a character drops a sustain.
+	- `sustain`: The note sustain object that was just dropped.
+	- `countedMiss`: A boolean that will be `true` if the miss breaks your combo  or `false` if it doesn't.
+- `sustainMissMiss(character, sustain, countedMiss)`: This is run when a character drops a sustain.
+	- `sustain`: The note sustain object that was just dropped.
+	- `countedMiss`: A boolean that will be `true` if the miss breaks your combo  or `false` if it doesn't.
+- `wrongPress(character, direction)`: This is run when the player presses a direction without hitting a note.
+	- `direction`: The note direction pressed as an integer. Will be from `0`to`3`.
 - `applyShader(character, shader)`: This replaces the default `applyShader()` logic with custom logic. You can use `character.defaultApplyShaderBehavior()` if you want to incorporate the default logic into part of the new logic.
 	- `shader`: The FlxShader that is trying to be applied to the character.
 
@@ -175,6 +186,8 @@ You can also use one of the following functions to add or remove sprites to eith
 The following is the character class for Boyfriend:
 
 ```haxe
+package characters;
+
 class Bf extends CharacterInfoBase
 {
 
@@ -209,6 +222,8 @@ class Bf extends CharacterInfoBase
 Here is the playable Pico class used in Weekend 1, which uses mutliple sparrow atlases from different locations:
 
 ```haxe
+package characters;
+
 class PicoWeekend extends CharacterInfoBase
 {
 
@@ -237,7 +252,6 @@ class PicoWeekend extends CharacterInfoBase
 		addByPrefix("shoot", offset(342, 230), "Pico Shoot", 24, loop(false, 0), false, false);
 		addByPrefix("reload", offset(70, -10), "Pico Reload", 24, loop(false, 0), false, false);
 		addByPrefix("hit", offset(-18, -8), "Pico Hit", 24, loop(true, -3), false, false);
-
 	}
 
 }
@@ -246,6 +260,8 @@ class PicoWeekend extends CharacterInfoBase
 And here is an example of a more complex character with Nene:
 
 ```haxe
+package characters;
+
 import objects.ABot;
 import flixel.FlxG;
 
@@ -360,7 +376,7 @@ class Nene extends CharacterInfoBase
 		abot.bop();
 
 		//raise knife on low health
-		if(PlayState.SONG.song.toLowerCase() != "blazin" && !ScriptingUtil.startsWith(character.curAnim, "hair")){
+		if(PlayState.chart.meta.song.toLowerCase() != "blazin" && !ScriptingUtil.startsWith(character.curAnim, "hair")){
 			if(PlayState.instance.health < 0.4 && !knifeRaised){
 				knifeRaised = true;
 				blinkTime = FlxG.random.float(BLINK_MIN, BLINK_MAX);

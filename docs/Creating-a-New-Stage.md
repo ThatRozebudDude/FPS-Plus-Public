@@ -2,7 +2,7 @@
 
 First you need to create a new file in `data/stages/` called `{ClassName}.hxc`. Technically the file can be named whatever you want as the class name is defined in the script but keeping the name consistent makes it easier to keep track of. 
 
-At the top of the file you need to define the class with `class {ClassName} extends BaseStage`. Inside the class you need to create a constructor with `public function new()` where you define all of the objects you want to add to the stage. Don't forget to call `super()`.
+At the top of the file you need add the class to the stage package with `package stages;`. Then you need to define the class with `class {ClassName} extends BaseStage`. Inside the class you need to create a constructor with `public function new()` where you define all of the objects you want to add to the stage. Don't forget to call `super()`.
 
 ## Basic Stage Properties
 
@@ -10,7 +10,7 @@ There are a few basic stage properties that you want to set when creating a stag
 
 - `name`: The name of the stage. `PlayState.curStage` gets assigned to this.
 - `startingZoom`: The initial zoom level of the camera.
-- `uiType`: The name of the UI skin that is used on the stage, e.g. the Pixel skin in the Week 6 stages.
+- `uiSkin`: The name of the UI skin that is used on the stage, e.g. the Pixel skin in the Week 6 stages.
 
 There are more properties than these however they will be discussed in the other sections.
 
@@ -66,10 +66,11 @@ If you want to extend the extra data properties you can create a script to read 
 
 ## Advanced Stage Scripting
 
-You can add stage specific events that can be charted in the Chart Editor but only work when this specific stage is selected. To do this you use `addEvent(prefix, function)` where:
+You can add stage specific events that can be charted in the Chart Editor but only work when this specific stage is selected. To do this you use `addEvent(prefix, function, preprocess)` where:
 
 - `prefix`: A string that will match to the begining of the event before any arguments.
 - `function`: A `Void` function that takes a `String` as an argument. The argument is the event tag. You can use `Events.getArgs(tag)` to automatically separate the arguments out of the tag into a string array for easier interpretation.
+- `preprocess`: A `Void` function that takes a `String` as an argument. The argument is the event tag. You can use `Events.getArgs(tag)` to automatically separate the arguments out of the tag into a string array for easier interpretation.
 
 Additionally, since stages are an extension of scripts you can override different functions that will get automatically called by `PlayState`. If you want to check out the full list of functions look [here](https://github.com/ThatRozebudDude/FPS-Plus-Public/wiki/Generic-Scripts#functions).
 
@@ -78,7 +79,7 @@ Additionally, since stages are an extension of scripts you can override differen
 Here is the basic stage from Week 1:
 
 ```haxe
-import flixel.FlxSprite;
+package stages;
 
 class Stage extends BaseStage
 {
@@ -114,12 +115,13 @@ class Stage extends BaseStage
 And here is a more advanced stage. This is the stage from Week 3:
 
 ```haxe
+package stages;
+
 import flixel.tweens.FlxEase;
 import flixel.tweens.FlxTween;
 import flixel.util.FlxColor;
 import flixel.sound.FlxSound;
 import flixel.FlxG;
-import flixel.FlxSprite;
 
 class Philly extends BaseStage
 {

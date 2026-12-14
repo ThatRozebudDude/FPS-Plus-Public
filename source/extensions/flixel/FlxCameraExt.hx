@@ -1,5 +1,8 @@
 package extensions.flixel;
 
+import flixel.util.FlxSpriteUtil;
+import openfl.display.Graphics;
+import flixel.util.FlxColor;
 import flixel.util.FlxColorTransformUtil;
 import flixel.graphics.tile.FlxDrawTrianglesItem;
 import flixel.math.FlxPoint;
@@ -274,7 +277,7 @@ class FlxCameraExt extends FlxCamera
 					var gfx:Graphics = FlxSpriteUtil.flashGfx;
 					gfx.clear();
 					gfx.lineStyle(1, FlxColor.BLUE, 0.5);
-					gfx.drawTriangles(drawVertices, indices);
+					gfx.drawTriangles(FlxCamera.drawVertices, indices);
 					buffer.draw(FlxSpriteUtil.flashGfxSprite, _helperMatrix);
 				}
 				#end
