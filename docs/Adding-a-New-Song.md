@@ -14,6 +14,7 @@ You can also create a `meta.json` file that contains extra details about the son
 - `artist`: The name of the song artist(s).
 - `album`: The name of the folder to get the album name and image from in Freeplay.
 - `difficulties`: An array of 3 numbers from 0 to 20 that show the difficulty of each song's difficulty in order of `[Easy, Normal, Hard]`.
+- `difficultySet`: A string which determines the difficulties available for the song. By default, this value is set to `"standard"` (Easy, Normal, Hard) if not specified. This value can also be set to `"erect"` if the song you are adding is an erect remix.
 - `compatibleInsts`: An array of song names that can have their instrumental played as a song variation in Freeplay.
 - `mixName`: The name of the song variation.
 - `pauseMusic`: The path to the song that will be played on the pause screen. *Not in current pre-release.*
