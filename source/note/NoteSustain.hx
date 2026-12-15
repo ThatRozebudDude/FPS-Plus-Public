@@ -50,7 +50,6 @@ class NoteSustain extends FlxSprite
 
 	public function new(_strumTime:Float, _length:Float, _direction:Int, _mustPress:Bool, _type:String, ?_parent:Note){
 		super();
-		makeGraphic(1, 1, 0xFFFFFFFF);
 		setup(_strumTime, _length, _direction, _mustPress, _type, _parent);
 	}
 
@@ -111,8 +110,8 @@ class NoteSustain extends FlxSprite
 	}
 
 	public function setSustainLength(scrollSpeed:Float):Void{
-		scale.x = holdFrame.frame.width * noteSkin.info.scale;
-		scale.y = length * Note.SCROLL_SPEED_MULTIPLIER * scrollSpeed;
+		scale.x = holdFrame.frame.width * noteSkin.info.scale / frameWidth;
+		scale.y = length * Note.SCROLL_SPEED_MULTIPLIER * scrollSpeed / frameHeight;
 		updateHitbox();
 		setShaderValues();
 	}
@@ -138,7 +137,6 @@ class NoteSustain extends FlxSprite
 		var defaultPaths:Array<String> = noteSkin.info.paths;
 		var defaultLoadType = noteSkin.info.frameLoadType;
 
-		antialiasing = noteSkin.info.antialiasing;
 		noteSplashOverride = noteSkin.info.noteSplashOverride;
 		holdCoverOverride = noteSkin.info.holdCoverOverride;
 
@@ -177,6 +175,9 @@ class NoteSustain extends FlxSprite
 		//Improve this later, maybe add animation support or something.
 		holdFrame = frameSource.frames.getByIndex(frameSource.animation.getByName("hold").frames[0]);
 		endFrame = frameSource.frames.getByIndex(frameSource.animation.getByName("end").frames[0]);
+
+		loadGraphic(frameSource.frames.parent);
+		antialiasing = noteSkin.info.antialiasing;
 	}
 
 	function setShaderValues():Void{
@@ -185,7 +186,6 @@ class NoteSustain extends FlxSprite
 		sustainShader.sustainDimensions.value = [width, height];
 		sustainShader.sustainScale.value = [noteSkin.info.scale];
 
-		sustainShader.data.noteTexture.input = frameSource.frames.parent.bitmap;
 		sustainShader.noteTextureDimensions.value = [frameSource.frames.parent.width, frameSource.frames.parent.height];
 
 		sustainShader.holdFrame.value = [holdFrame.uv.left, holdFrame.uv.top, holdFrame.uv.right, holdFrame.uv.bottom];
@@ -196,11 +196,10 @@ class NoteSustain extends FlxSprite
 		sustainShader.endDimensions.value = [endFrame.frame.width, endFrame.frame.height];
 		sustainShader.endRotated.value = [(endFrame.angle == -90)];
 
-		sustainShader.antialiasing.value = [noteSkin.info.antialiasing];
 		sustainShader.loopTexture.value = [true];
 		sustainShader.flipped.value = [Config.downscroll];
 
-		shader = sustainShader;
+		shader ??= sustainShader;
 	}
 
 	public function calculateMaxScore():Void{
@@ -239,7 +238,6 @@ class SustainShader extends FlxShader
 		uniform vec2 sustainDimensions;
 		uniform float sustainScale;
 
-		uniform sampler2D noteTexture;
 		uniform vec2 noteTextureDimensions;
 
 		uniform vec4 holdFrame;
@@ -250,24 +248,8 @@ class SustainShader extends FlxShader
 		uniform vec2 endDimensions;
 		uniform bool endRotated;
 
-		uniform bool antialiasing;
 		uniform bool loopTexture;
 		uniform bool flipped;
-		
-		//Allows for texture filtering on a sampler2D.
-		vec4 texture2D_bilinear(sampler2D t, vec2 uv){
-			vec2 texelSize = 1.0/noteTextureDimensions;
-			vec2 p = uv * noteTextureDimensions - 0.5;
-			vec2 f = fract(p);
-			uv = floor(p) * texelSize + texelSize * 0.5;
-			vec4 tl = flixel_texture2D(t, uv);
-			vec4 tr = flixel_texture2D(t, uv + vec2(texelSize.x, 0.0));
-			vec4 bl = flixel_texture2D(t, uv + vec2(0.0, texelSize.y));
-			vec4 br = flixel_texture2D(t, uv + vec2(texelSize.x, texelSize.y));
-			vec4 tA = mix(tl, tr, f.x);
-			vec4 tB = mix(bl, br, f.x);
-			return mix(tA, tB, f.y);
-		}
 
 		float remapToRange(float value, float start1, float stop1, float start2, float stop2){
 			return start2 + (value - start1) * ((stop2 - start2) / (stop1 - start1));
@@ -315,7 +297,7 @@ class SustainShader extends FlxShader
 				}
 			}
 
-			gl_FragColor = antialiasing ? texture2D_bilinear(noteTexture, uv) : flixel_texture2D(noteTexture, uv);
+			gl_FragColor = flixel_texture2D(bitmap, uv);
 		}'
 	)
 
