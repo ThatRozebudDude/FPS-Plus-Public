@@ -48,6 +48,9 @@ To add an animation to the character you use one of the add animation functions.
 
 The following functions can only be used by texture atlases:
 
+- `addBySymbol(name, offset, symbol, frameRate, looped)`
+	- `symbol` The name of the symbol that has the animation you want to add.
+
 - `addByLabel(name, offset, label, frameRate, looped)`
     - `label`: The name of the frame label that the animation starts at. The animation will go from the begining of this label to the begining of the next label or the end of the animation if there is no next label. 
 
