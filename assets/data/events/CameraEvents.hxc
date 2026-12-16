@@ -76,7 +76,7 @@ class CameraEvents extends Events
 		]}});
 		
 		registerEvent({prefix: "setDynamicCamAmount", eventFunction: setDynamicCamAmount, executeAtStart: true, editor: {description: SET_DYNAMIC_CAM_AMOUNT_DESC, arguments: [
-			{name: "Distance", type: "float", value: "20"}
+			{name: "Distance", type: "float", value: "10"}
 		]}});
 	}
 

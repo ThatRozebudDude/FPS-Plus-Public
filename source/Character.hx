@@ -427,13 +427,13 @@ class Character extends FlxSpriteGroup
 				character = new FlxSprite();
 				character.frames = Paths.getPackerAtlas(characterInfo.info.spritePath);
 			case atlas:
-				atlasCharacter = new AtlasSprite(0, 0, Paths.getTextureAtlas(characterInfo.info.spritePath));
+				atlasCharacter = new AtlasSprite(0, 0, Paths.getTextureAtlas(characterInfo.info.spritePath), {cacheOnLoad: true});
 				@:privateAccess
 				atlasCharacter.useRenderTexture = true #if BACKWARD_COMPATIBILITY && !atlasCharacter.isOld #end; //Turn on useRenderTexture on by default for characters (except for backwards compatibility).
 			case multiAtlas:
 				var finalPaths:Array<String> = [];
 				for(path in characterInfo.info.spritePaths){ finalPaths.push(Paths.getTextureAtlas(path)); }
-				atlasCharacter = new AtlasSprite(0, 0, finalPaths);
+				atlasCharacter = new AtlasSprite(0, 0, finalPaths, {cacheOnLoad: true});
 				atlasCharacter.useRenderTexture = true;
 			}
 
