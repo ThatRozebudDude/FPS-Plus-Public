@@ -54,6 +54,8 @@ class Note extends FlxSprite
 	public var noteSplashOverride:String;
 	public var holdCoverOverride:String;
 
+	private var loadedGraphicPath:String = "";
+
 	public static var defaultSkin:String = "Default";
 
 	inline public static final PURPLE_NOTE:Int = 0;
@@ -145,18 +147,33 @@ class Note extends FlxSprite
 		if(noteSkin.info.noteInfoList[direction].pathOverride != null){ path = noteSkin.info.noteInfoList[direction].pathOverride; }
 		if(noteSkin.info.noteInfoList[direction].pathsOverride != null){ paths = noteSkin.info.noteInfoList[direction].pathsOverride; }
 		if(noteSkin.info.noteInfoList[direction].frameLoadTypeOverride != null){ frameLoadType = noteSkin.info.noteInfoList[direction].frameLoadTypeOverride; }
-		switch(frameLoadType){
-			case sparrow:
-				frames = Paths.getSparrowAtlas(path);
-			case packer:
-				frames = Paths.getPackerAtlas(path);
-			case load(fw, fh):
-				loadGraphic(Paths.image(path), true, fw, fh);
-			case multiSparrow:
-				frames = Paths.getMultipleSparrowAtlas(paths);
-			default:
-				trace("not supported, sorry :[");
+
+		var pathKey:String = path;
+		if(frameLoadType == multiSparrow){
+			pathKey = "";
+			for(p in paths){ pathKey += p; }
 		}
+		
+		if(loadedGraphicPath != pathKey){
+			switch(frameLoadType){
+				case sparrow:
+					frames = Paths.getSparrowAtlas(path);
+				case packer:
+					frames = Paths.getPackerAtlas(path);
+				case load(fw, fh):
+					loadGraphic(Paths.image(path), true, fw, fh);
+				case multiSparrow:
+					frames = Paths.getMultipleSparrowAtlas(paths);
+				default:
+					trace("not supported, sorry :[");
+			}
+
+			loadedGraphicPath = pathKey;
+		}
+		// else{
+		// 	trace('no need to reload with pathKey: "$loadedGraphicPath"');
+		// }
+
 		switch(noteSkin.info.noteInfoList[direction].scrollAnim.type){
 			case prefix:
 				animation.addByPrefix("scroll", noteSkin.info.noteInfoList[direction].scrollAnim.data.prefix, noteSkin.info.noteInfoList[direction].scrollAnim.data.framerate, true, noteSkin.info.noteInfoList[direction].scrollAnim.data.flipX, noteSkin.info.noteInfoList[direction].scrollAnim.data.flipY);

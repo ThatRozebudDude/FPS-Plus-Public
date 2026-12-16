@@ -29,6 +29,8 @@ class NoteSustain extends FlxSprite
 	var holdFrame:FlxFrame;
 	var endFrame:FlxFrame;
 
+	private var loadedGraphicPath:String = "";
+
 	var sustainShader:SustainShader;
 
 	public var maxScore:Int;
@@ -147,18 +149,34 @@ class NoteSustain extends FlxSprite
 		if(noteSkin.info.sustainInfoList[direction].pathOverride != null){ path = noteSkin.info.sustainInfoList[direction].pathOverride; }
 		if(noteSkin.info.sustainInfoList[direction].pathsOverride != null){ paths = noteSkin.info.sustainInfoList[direction].pathsOverride; }
 		if(noteSkin.info.sustainInfoList[direction].frameLoadTypeOverride != null){ frameLoadType = noteSkin.info.sustainInfoList[direction].frameLoadTypeOverride; }
-		switch(frameLoadType){
-			case sparrow:
-				frameSource.frames = Paths.getSparrowAtlas(path);
-			case packer:
-				frameSource.frames = Paths.getPackerAtlas(path);
-			case load(fw, fh):
-				frameSource.loadGraphic(Paths.image(path), true, fw, fh);
-			case multiSparrow:
-				frameSource.frames = Paths.getMultipleSparrowAtlas(paths);
-			default:
-				trace("not supported, sorry :[");
+
+		var pathKey:String = path;
+		if(frameLoadType == multiSparrow){
+			pathKey = "";
+			for(p in paths){ pathKey += p; }
 		}
+
+		if(loadedGraphicPath != pathKey){
+			switch(frameLoadType){
+				case sparrow:
+					frameSource.frames = Paths.getSparrowAtlas(path);
+				case packer:
+					frameSource.frames = Paths.getPackerAtlas(path);
+				case load(fw, fh):
+					frameSource.loadGraphic(Paths.image(path), true, fw, fh);
+				case multiSparrow:
+					frameSource.frames = Paths.getMultipleSparrowAtlas(paths);
+				default:
+					trace("not supported, sorry :[");
+			}
+
+			loadGraphic(frameSource.frames.parent);
+			loadedGraphicPath = pathKey;
+		}
+		// else{
+		// 	trace('no need to reload with pathKey: "$loadedGraphicPath"');
+		// }
+
 		switch(noteSkin.info.sustainInfoList[direction].holdAnim.type){
 			case prefix:
 				frameSource.animation.addByPrefix("hold", noteSkin.info.sustainInfoList[direction].holdAnim.data.prefix, noteSkin.info.sustainInfoList[direction].holdAnim.data.framerate, true, noteSkin.info.sustainInfoList[direction].holdAnim.data.flipX, noteSkin.info.sustainInfoList[direction].holdAnim.data.flipY);
@@ -176,7 +194,6 @@ class NoteSustain extends FlxSprite
 		holdFrame = frameSource.frames.getByIndex(frameSource.animation.getByName("hold").frames[0]);
 		endFrame = frameSource.frames.getByIndex(frameSource.animation.getByName("end").frames[0]);
 
-		loadGraphic(frameSource.frames.parent);
 		antialiasing = noteSkin.info.antialiasing;
 	}
 

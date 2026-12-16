@@ -1,5 +1,7 @@
 # TODO
 
+- The fullscreen crash still happens fucking whatever man.
+
 - Chart Editor
 	- Get the waveforms to not offset weirdly at the begining of songs when the camera moves.
 
