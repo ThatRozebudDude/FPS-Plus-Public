@@ -162,6 +162,8 @@ class PlayState extends MusicBeatState
 
 	public var scrollSpeedMultiplierOpponent(default, set):Float = 1;
 	public var scrollSpeedMultiplierPlayer(default, set):Float = 1;
+	public var scrollSpeedMultiplierOpponentTween:FlxTween;
+	public var scrollSpeedMultiplierPlayerTween:FlxTween;
 
 	public var dad:Character;
 	public var gf:Character;
@@ -402,6 +404,7 @@ class PlayState extends MusicBeatState
 		
 		Config.setFramerate(Constants.GAME_FRAMERATE);
 
+		//Set up all tweens so they can be cancelled without a null check.
 		camTween = tweenManager.tween(this, {}, 0);
 		camZoomTween = tweenManager.tween(this, {}, 0);
 		uiZoomTween = tweenManager.tween(this, {}, 0);
@@ -409,6 +412,8 @@ class PlayState extends MusicBeatState
 		shakeTween = tweenManager.tween(this, {}, 0);
 		shakeReturnTween = tweenManager.tween(this, {}, 0);
 		camZoomAdjustTween = tweenManager.tween(this, {}, 0);
+		scrollSpeedMultiplierOpponentTween = tweenManager.tween(this, {}, 0);
+		scrollSpeedMultiplierPlayerTween = tweenManager.tween(this, {}, 0);
 		
 		canHit = !(Config.ghostTapType > 0);
 
@@ -3028,9 +3033,7 @@ class PlayState extends MusicBeatState
 	}
 
 	public function camMove(_x:Float, _y:Float, _time:Float, ?_ease:Null<flixel.tweens.EaseFunction>, ?_focus:String = "", ?_onComplete:Null<TweenCallback> = null):Void{
-		if(_onComplete == null){
-			_onComplete = function(tween:FlxTween){};
-		}
+		if(_onComplete == null){ _onComplete = function(tween:FlxTween){}; }
 
 		_time /= songPlaybackSpeed;
 
@@ -3046,9 +3049,7 @@ class PlayState extends MusicBeatState
 	}
 
 	public function camChangeZoom(_zoom:Float, _time:Float, ?_ease:Null<flixel.tweens.EaseFunction>, ?_onComplete:Null<TweenCallback> = null):Void{
-		if(_onComplete == null){
-			_onComplete = function(tween:FlxTween){};
-		}
+		if(_onComplete == null){ _onComplete = function(tween:FlxTween){}; }
 
 		_time /= songPlaybackSpeed;
 
@@ -3062,9 +3063,7 @@ class PlayState extends MusicBeatState
 	}
 
 	public function camChangeZoomAdjust(_zoom:Float, _time:Float, ?_ease:Null<flixel.tweens.EaseFunction>, ?_onComplete:Null<TweenCallback> = null):Void{
-		if(_onComplete == null){
-			_onComplete = function(tween:FlxTween){};
-		}
+		if(_onComplete == null){ _onComplete = function(tween:FlxTween){}; }
 
 		_time /= songPlaybackSpeed;
 
@@ -3078,9 +3077,7 @@ class PlayState extends MusicBeatState
 	}
 
 	public function uiChangeZoom(_zoom:Float, _time:Float, ?_ease:Null<flixel.tweens.EaseFunction>, ?_onComplete:Null<TweenCallback> = null):Void{
-		if(_onComplete == null){
-			_onComplete = function(tween:FlxTween){};
-		}
+		if(_onComplete == null){ _onComplete = function(tween:FlxTween){}; }
 
 		_time /= songPlaybackSpeed;
 
@@ -3103,9 +3100,7 @@ class PlayState extends MusicBeatState
 		_camZoom *= camBopIntensity;
 		_uiZoom *= camBopIntensity;
 
-		if(_ease == null){
-			_ease = FlxEase.quintOut;
-		}
+		if(_ease == null){ _ease = FlxEase.quintOut; }
 
 		if(autoZoom){
 			camZoomAdjustTween.cancel();
@@ -3138,12 +3133,8 @@ class PlayState extends MusicBeatState
 	}
 
 	public function startCamShake(_intensity:Float, ?_period:Float = 1/24, ?_ease:Null<flixel.tweens.EaseFunction>, ?_notFirstCall:Bool = false){
-		if(_ease == null){
-			_ease = FlxEase.linear;
-		}
-		if(_period < 1/60){
-			_period = 1/60;
-		}
+		if(_ease == null){ _ease = FlxEase.linear; }
+		if(_period < 1/60){ _period = 1/60; }
 
 		shakeTween.cancel();
 		if(!_notFirstCall){ shakeReturnTween.cancel(); }
@@ -3153,12 +3144,8 @@ class PlayState extends MusicBeatState
 	}
 
 	public function endCamShake(?_time:Float = 1/24, ?_ease:Null<flixel.tweens.EaseFunction>, ?_startDelay:Float = 0){
-		if(_ease == null){
-			_ease = FlxEase.linear;
-		}
-		if(_time < 1/60){
-			_time = 1/60;
-		}
+		if(_ease == null){ _ease = FlxEase.linear; }
+		if(_time < 1/60){ _time = 1/60; }
 
 		shakeReturnTween.cancel();
 		shakeReturnTween = tweenManager.tween(camFollowShake, {x: 0, y: 0}, _time, {ease: _ease, startDelay: _startDelay, onStart: function(t) {
@@ -3170,6 +3157,36 @@ class PlayState extends MusicBeatState
 		if(_returnTime == null){ _returnTime = _period; }
 		startCamShake(_intensity, _period, _ease);
 		endCamShake(_returnTime, _ease, _time);
+	}
+
+	public function setScrollSpeedMultiplierOpponent(_value:Float, _time:Float, ?_ease:Null<flixel.tweens.EaseFunction>, ?_onComplete:Null<TweenCallback> = null):Void{
+		if(_onComplete == null){ _onComplete = function(tween:FlxTween){}; }
+		if(_ease == null){ _ease = FlxEase.linear; }
+
+		_time /= songPlaybackSpeed;
+
+		scrollSpeedMultiplierOpponentTween.cancel();
+		if(_time > 0){
+			scrollSpeedMultiplierOpponentTween = tweenManager.tween(this, {scrollSpeedMultiplierOpponent: _value}, _time, {ease: _ease, onComplete: _onComplete});
+		}
+		else{
+			scrollSpeedMultiplierOpponent = _value;
+		}
+	}
+
+	public function setScrollSpeedMultiplierPlayer(_value:Float, _time:Float, ?_ease:Null<flixel.tweens.EaseFunction>, ?_onComplete:Null<TweenCallback> = null):Void{
+		if(_onComplete == null){ _onComplete = function(tween:FlxTween){}; }
+		if(_ease == null){ _ease = FlxEase.linear; }
+
+		_time /= songPlaybackSpeed;
+
+		scrollSpeedMultiplierPlayerTween.cancel();
+		if(_time > 0){
+			scrollSpeedMultiplierPlayerTween = tweenManager.tween(this, {scrollSpeedMultiplierPlayer: _value}, _time, {ease: _ease, onComplete: _onComplete});
+		}
+		else{
+			scrollSpeedMultiplierPlayer = _value;
+		}
 	}
 
 	public dynamic function updateScoreText():Void{

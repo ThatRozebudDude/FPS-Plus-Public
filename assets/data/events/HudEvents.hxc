@@ -66,37 +66,15 @@ class HudEvents extends Events
 
 	function scrollSpeedMultiplier(tag:String):Void{
 		var args = Events.getArgs(tag);
-		var time = Events.parseTime(args[1]);
 
-		if(time > 0){
-			switch(args[3]){
-				case "bf":
-					tween.cancelTweensOf(playstate.scrollSpeedMultiplierPlayer);
-					tween.tween(playstate, {scrollSpeedMultiplierPlayer: Events.parseFloat(args[0])}, time, {ease: Events.parseEase(args[2])});
-				case "dad":
-					tween.cancelTweensOf(playstate.scrollSpeedMultiplierOpponent);
-					tween.tween(playstate, {scrollSpeedMultiplierOpponent: Events.parseFloat(args[0])}, time, {ease: Events.parseEase(args[2])});
-				default:
-					tween.cancelTweensOf(playstate.scrollSpeedMultiplierPlayer);
-					tween.cancelTweensOf(playstate.scrollSpeedMultiplierOpponent);
-					tween.tween(playstate, {scrollSpeedMultiplierPlayer: Events.parseFloat(args[0])}, time, {ease: Events.parseEase(args[2])});
-					tween.tween(playstate, {scrollSpeedMultiplierOpponent: Events.parseFloat(args[0])}, time, {ease: Events.parseEase(args[2])});
-			}
-		}
-		else{
-			switch(args[3]){
-				case "bf":
-					tween.cancelTweensOf(playstate.scrollSpeedMultiplierPlayer);
-					playstate.scrollSpeedMultiplierPlayer = Events.parseFloat(args[0]);
-				case "dad":
-					tween.cancelTweensOf(playstate.scrollSpeedMultiplierOpponent);
-					playstate.scrollSpeedMultiplierOpponent = Events.parseFloat(args[0]);
-				default:
-					tween.cancelTweensOf(playstate.scrollSpeedMultiplierPlayer);
-					tween.cancelTweensOf(playstate.scrollSpeedMultiplierOpponent);
-					playstate.scrollSpeedMultiplierPlayer = Events.parseFloat(args[0]);
-					playstate.scrollSpeedMultiplierOpponent = Events.parseFloat(args[0]);
-			}
+		switch(args[3]){
+			case "bf":
+				playstate.setScrollSpeedMultiplierPlayer(Events.parseFloat(args[0]), Events.parseTime(args[1]), Events.parseEase(args[2]));
+			case "dad":
+				playstate.setScrollSpeedMultiplierOpponent(Events.parseFloat(args[0]), Events.parseTime(args[1]), Events.parseEase(args[2]));
+			default:
+				playstate.setScrollSpeedMultiplierOpponent(Events.parseFloat(args[0]), Events.parseTime(args[1]), Events.parseEase(args[2]));
+				playstate.setScrollSpeedMultiplierPlayer(Events.parseFloat(args[0]), Events.parseTime(args[1]), Events.parseEase(args[2]));
 		}
 	}
 

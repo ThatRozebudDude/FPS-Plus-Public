@@ -9,3 +9,5 @@
 - Atlas characters now automatically cache filters on load.
 
 ## Bugfixes
+
+- Fix scroll speed tweens not cancelling properly.
