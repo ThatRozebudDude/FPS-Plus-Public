@@ -136,6 +136,7 @@ class Note extends FlxSprite
 		var defaultPath:String = noteSkin.info.path;
 		var defaultPaths:Array<String> = noteSkin.info.paths;
 		var defaultLoadType = noteSkin.info.frameLoadType;
+		
 		canGlow = noteSkin.info.canGlow;
 		antialiasing = noteSkin.info.antialiasing;
 		noteSplashOverride = noteSkin.info.noteSplashOverride;
@@ -144,6 +145,7 @@ class Note extends FlxSprite
 		var path = defaultPath;
 		var paths = defaultPaths;
 		var frameLoadType = defaultLoadType;
+		
 		if(noteSkin.info.noteInfoList[direction].pathOverride != null){ path = noteSkin.info.noteInfoList[direction].pathOverride; }
 		if(noteSkin.info.noteInfoList[direction].pathsOverride != null){ paths = noteSkin.info.noteInfoList[direction].pathsOverride; }
 		if(noteSkin.info.noteInfoList[direction].frameLoadTypeOverride != null){ frameLoadType = noteSkin.info.noteInfoList[direction].frameLoadTypeOverride; }
