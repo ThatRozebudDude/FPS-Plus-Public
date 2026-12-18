@@ -912,7 +912,7 @@ class FreeplayState extends MusicBeatState
 	}
 
 	function createCategory(name:String):Void{
-		if(!categoryMap.exists(name)){
+		if(!categoryMap.exists(name) && name != null){
 			categoryNames.push(name);
 			categoryMap.set(name, []);
 		}

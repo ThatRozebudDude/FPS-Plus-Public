@@ -1,5 +1,6 @@
 package;
 
+import flixel.math.FlxPoint;
 import extensions.flixel.FlxCameraExt;
 import flixel.FlxG;
 import flixel.FlxObject;
@@ -18,11 +19,12 @@ class GameOverSubState extends BaseGameOverSubState
 
 	var bfX:Float; 
 	var bfY:Float;
+	var bfScrollFactor:FlxPoint;
 	var bfChar:String;
 
 	public var camGameOver:FlxCameraExt;
 
-	public function new(_x:Float, _y:Float, camX:Float, camY:Float, camZoom:Float, character:String){
+	public function new(?_refCharacter:Character, camX:Float, camY:Float, camZoom:Float, character:String){
 		super();
 
 		camGameOver = new FlxCameraExt();
@@ -32,8 +34,16 @@ class GameOverSubState extends BaseGameOverSubState
 
 		bfChar = character;
 
-		bfX = _x;
-		bfY = _y;
+		if(_refCharacter != null){
+			bfX = _refCharacter.x;
+			bfY = _refCharacter.y;
+			bfScrollFactor = FlxPoint.get(_refCharacter.scrollFactor.x, _refCharacter.scrollFactor.y);
+		}
+		else{
+			bfX = 0;
+			bfY = 0;
+			bfScrollFactor = FlxPoint.get(1, 1);
+		}
 
 		Conductor.songPosition = 0;
 
@@ -45,6 +55,7 @@ class GameOverSubState extends BaseGameOverSubState
 
 	override function create(){
 		bf = new Character(bfX, bfY, bfChar, true);
+		bf.scrollFactor.set(bfScrollFactor.x, bfScrollFactor.y);
 		if(bf.characterInfo.info.functions.deathCreate != null){
 			bf.characterInfo.info.functions.deathCreate(bf);
 		}

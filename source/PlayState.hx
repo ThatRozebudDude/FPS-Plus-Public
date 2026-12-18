@@ -1842,7 +1842,7 @@ class PlayState extends MusicBeatState
 	}
 
 	public dynamic function openGameOver(character:String):Void{
-		openSubState(new GameOverSubState(boyfriend.x, boyfriend.y, camFollowFinal.x, camFollowFinal.y, camGame.zoom, character));
+		openSubState(new GameOverSubState(boyfriend, camFollowFinal.x, camFollowFinal.y, camGame.zoom, character));
 	}
 
 	function updateNote(){
