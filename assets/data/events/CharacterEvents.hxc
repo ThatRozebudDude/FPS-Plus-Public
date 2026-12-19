@@ -6,7 +6,7 @@ class CharacterEvents extends Events
 {
 	override function defineEvents() {
 		registerEvent({prefix: "playAnim", eventFunction: playAnim, editor: {description: PLAY_ANIM_DESC, arguments: [
-			{name: "Character", type: "character", value: "bf"}, {name: "Animation", type: "string", value: ""}, {name: "Force", type: "bool", value: "false"}, {name: "Reverse", type: "bool", value: "false"}, {name: "Start Frame", type: "uint", value: "0"}
+			{name: "Character", type: "character", value: "bf"}, {name: "Animation", type: "string", value: ""}, {name: "Force", type: "bool", value: "false"}, {name: "Reverse", type: "bool", value: "false"}, {name: "Start Frame", type: "uint", value: "0"}, {name: "Uninterruptible", type: "bool", value: "false"}
 		]}});
 		registerEvent({prefix: "singAnim", eventFunction: singAnim, editor: {description: SING_ANIM_DESC, arguments: [
 			{name: "Character", type: "character", value: "bf"}, {name: "Animation", type: "string", value: ""}, {name: "Force", type: "bool", value: "false"}, {name: "Reverse", type: "bool", value: "false"}, {name: "Start Frame", type: "uint", value: "0"}
@@ -43,12 +43,15 @@ class CharacterEvents extends Events
 		switch(args[0]){
 			case "dad":
 				dad.playAnim(args[1], Events.parseBool(args[2]), Events.parseBool(args[3]), Events.parseInt(args[4]));
+				if(Events.parseBool(args[5])){ dad.inUninterruptibleAnimation = true; }
 
 			case "gf":
 				gf.playAnim(args[1], Events.parseBool(args[2]), Events.parseBool(args[3]), Events.parseInt(args[4]));
+				if(Events.parseBool(args[5])){ gf.inUninterruptibleAnimation = true; }
 
 			default:
 				boyfriend.playAnim(args[1], Events.parseBool(args[2]), Events.parseBool(args[3]), Events.parseInt(args[4]));
+				if(Events.parseBool(args[5])){ boyfriend.inUninterruptibleAnimation = true; }
 		}
 	}
 

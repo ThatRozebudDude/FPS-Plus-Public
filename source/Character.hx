@@ -46,6 +46,8 @@ class Character extends FlxSpriteGroup
 	public var danceLockout:Bool = false;
 	public var animSet:String = "";
 
+	public var inUninterruptibleAnimation(default, set):Bool = false;
+
 	public var deathCharacter:String = "bf";
 	public var iconName:String = "face";
 	public var characterColor:Null<FlxColor> = null;
@@ -121,17 +123,17 @@ class Character extends FlxSpriteGroup
 	}
 
 	override function update(elapsed:Float){
-		if (!debugMode && !noLogic){
-			if (!isPlayer){
+		if(!debugMode && !noLogic){
+			if(!isPlayer){
 				//opponent stuff
-				if (isSinging){
+				if(isSinging){
 					holdTimer += elapsed;
 				}
 				else{
 					holdTimer = 0;
 				}
 				
-				if (holdTimer >= Conductor.getStepCrotchet() * stepsUntilRelease && canAutoAnim && ((characterInfo.info.characterPropertyOverrides.preventShortIdle != null ? characterInfo.info.characterPropertyOverrides.preventShortIdle : PREVENT_SHORT_IDLE) ? (PlayState.isInPlayState() ? !PlayState.instance.anyOpponentNoteInRange : true) : true)){
+				if(holdTimer >= Conductor.getStepCrotchet() * stepsUntilRelease && canAutoAnim && ((characterInfo.info.characterPropertyOverrides.preventShortIdle != null ? characterInfo.info.characterPropertyOverrides.preventShortIdle : PREVENT_SHORT_IDLE) ? (PlayState.isInPlayState() ? !PlayState.instance.anyOpponentNoteInRange : true) : true)){
 					if((characterInfo.info.characterPropertyOverrides.useIdleEnd != null ? characterInfo.info.characterPropertyOverrides.useIdleEnd : USE_IDLE_END)){ 
 						idleEnd(); 
 					}
@@ -144,14 +146,14 @@ class Character extends FlxSpriteGroup
 			}
 			else{
 				//player stuff
-				if (isSinging){
+				if(isSinging){
 					holdTimer += elapsed;
 				}
 				else{
 					holdTimer = 0;
 				}
 					
-				if (curAnim.endsWith('miss') && curAnimFinished() && canAutoAnim){
+				if(curAnim.endsWith('miss') && curAnimFinished() && canAutoAnim){
 					if((characterInfo.info.characterPropertyOverrides.useIdleEnd != null ? characterInfo.info.characterPropertyOverrides.useIdleEnd : USE_IDLE_END)){ 
 						idleEnd(); 
 					}
@@ -207,7 +209,7 @@ class Character extends FlxSpriteGroup
 	public function defaultDanceBehavior():Void{
 		if(idleSequence.length > 0){
 			idleSequenceIndex = idleSequenceIndex % idleSequence.length;
-			_playAnim(idleSequence[idleSequenceIndex], true);
+			playAnim(idleSequence[idleSequenceIndex], true);
 			idleSequenceIndex++;
 		}
 	}
@@ -229,7 +231,7 @@ class Character extends FlxSpriteGroup
 
 	public function defaultIdleEndBehavior():Void{
 		if(idleSequence.length > 0){
-			_playAnim(idleSequence[0], true, false, getAnimLength(idleSequence[0]) - 1);
+			playAnim(idleSequence[0], true, false, getAnimLength(idleSequence[0]) - 1);
 		}
 	}
 
@@ -256,6 +258,7 @@ class Character extends FlxSpriteGroup
 	 * @return  						Returns `true` if the animation was played. Returns `false` if the animation wasn't found and could not be played.
 	 */
 	public function playAnim(AnimName:String, Force:Bool = false, Reversed:Bool = false, Frame:Int = 0):Bool{
+		if(inUninterruptibleAnimation){ return false; }
 		return _playAnim(AnimName, Force, Reversed, Frame, false);
 	}
 
@@ -357,18 +360,18 @@ class Character extends FlxSpriteGroup
 		}
 		//Not needed for atlas since this is built in to the AtlasSprite functionality.
 
+		onAnimationFinish.dispatch(name);
+
 		if(!debugMode){
 			//Checks for and plays a chained animation.
 			if(characterInfo.info.animChains.exists(name)){
-				_playAnim(characterInfo.info.animChains.get(name));
+				playAnim(characterInfo.info.animChains.get(name));
 			}
 
 			if(characterInfo.info.functions.animationEnd != null){
 				characterInfo.info.functions.animationEnd(this, name);
 			}
 		}
-
-		onAnimationFinish.dispatch(name);
 	}
 
 	function frameUpdate(name:String, frameNumber:Int, frameIndex:Int){
@@ -1087,6 +1090,27 @@ class Character extends FlxSpriteGroup
 		r.sort((a, b) -> a - b);
 
 		return r;
+	}
+
+	function set_inUninterruptibleAnimation(value:Bool):Bool{
+		inUninterruptibleAnimation = value;
+
+		if(inUninterruptibleAnimation){
+			if(!onAnimationFinish.has(disableUninterruptible)){
+				onAnimationFinish.addOnce(disableUninterruptible);
+			}
+		}
+		else if(!inUninterruptibleAnimation){
+			if(onAnimationFinish.has(disableUninterruptible)){
+				onAnimationFinish.remove(disableUninterruptible);
+			}
+		}	
+		
+		return inUninterruptibleAnimation;
+	}
+
+	private function disableUninterruptible(animation:String){
+		inUninterruptibleAnimation = false;
 	}
 
 }
