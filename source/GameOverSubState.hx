@@ -92,7 +92,7 @@ class GameOverSubState extends BaseGameOverSubState
 			camGameOver.fade(FlxColor.BLACK, 0.1, false);	
 		}
 
-		if(bf.curAnim == "firstDeath" && bf.curAnimFinished() && !isEnding){
+		if(bf.curAnim == "firstDeath" && bf.curAnimFinishedOrLooping() && !isEnding){
 			bf.playAnim("deathLoop");
 
 			if(bf.deathSong != null){

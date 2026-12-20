@@ -56,6 +56,8 @@ class Character extends FlxSpriteGroup
 	public var missSoundVolume:Float = 0.4;
 
 	public var curAnim:String = "";
+	public var curTriedAnim:String = "";
+	private var lockTriedAnim:Bool = false;
 
 	public var idleSequence:Array<String> = ["idle"];
 	public var idleSequenceIndex:Int = 0;
@@ -72,6 +74,8 @@ class Character extends FlxSpriteGroup
 	var character:FlxSprite;
 	var atlasCharacter:AtlasSprite;
 	public var characterInfo:CharacterInfoBase;
+
+	private var sheetCharacterLooping:Bool = false;
 
 	var curOffset = new FlxPoint();
 
@@ -124,15 +128,15 @@ class Character extends FlxSpriteGroup
 
 	override function update(elapsed:Float){
 		if(!debugMode && !noLogic){
+			if(isSinging){
+				holdTimer += elapsed;
+			}
+			else{
+				holdTimer = 0;
+			}
+
+			//Non-players return to idle after a bit of singing.
 			if(!isPlayer){
-				//opponent stuff
-				if(isSinging){
-					holdTimer += elapsed;
-				}
-				else{
-					holdTimer = 0;
-				}
-				
 				if(holdTimer >= Conductor.getStepCrotchet() * stepsUntilRelease && canAutoAnim && ((characterInfo.info.characterPropertyOverrides.preventShortIdle != null ? characterInfo.info.characterPropertyOverrides.preventShortIdle : PREVENT_SHORT_IDLE) ? (PlayState.isInPlayState() ? !PlayState.instance.anyOpponentNoteInRange : true) : true)){
 					if((characterInfo.info.characterPropertyOverrides.useIdleEnd != null ? characterInfo.info.characterPropertyOverrides.useIdleEnd : USE_IDLE_END)){ 
 						idleEnd(); 
@@ -142,25 +146,6 @@ class Character extends FlxSpriteGroup
 						danceLockout = true;
 					}
 					holdTimer = 0;
-				}
-			}
-			else{
-				//player stuff
-				if(isSinging){
-					holdTimer += elapsed;
-				}
-				else{
-					holdTimer = 0;
-				}
-					
-				if(curAnim.endsWith('miss') && curAnimFinished() && canAutoAnim){
-					if((characterInfo.info.characterPropertyOverrides.useIdleEnd != null ? characterInfo.info.characterPropertyOverrides.useIdleEnd : USE_IDLE_END)){ 
-						idleEnd(); 
-					}
-					else{ 
-						dance(); 
-						danceLockout = true;
-					}
 				}
 			}
 
@@ -207,7 +192,7 @@ class Character extends FlxSpriteGroup
 	}
 
 	public function defaultDanceBehavior():Void{
-		if(idleSequence.length > 0){
+		if(idleSequence.length > 0 && (!(curAnim.startsWith("drop") || curTriedAnim.startsWith("drop")) || curAnimFinishedOrLooping()) && (!(curAnim.startsWith("combo") || curTriedAnim.startsWith("combo")) || curAnimFinishedOrLooping())){
 			idleSequenceIndex = idleSequenceIndex % idleSequence.length;
 			playAnim(idleSequence[idleSequenceIndex], true);
 			idleSequenceIndex++;
@@ -284,16 +269,30 @@ class Character extends FlxSpriteGroup
 			}
 		}
 
+		final prevTriedAnim:String = curTriedAnim;
+		if(!lockTriedAnim && !isPartOfLoopingAnim){
+			curTriedAnim = AnimName;
+		}
+
 		if(!animOffsets.exists(AnimName) && characterInfo.info.animAliases.exists(AnimName)){
+			lockTriedAnim = true;
 			return _playAnim(characterInfo.info.animAliases.get(AnimName), Force, Reversed, Frame, isPartOfLoopingAnim);
 		}
 
 		if(!isAtlas){ //Code for sheet characters
-			if(character.animation.getByName(AnimName) == null) { return false; }
+			if(character.animation.getByName(AnimName) == null){
+				curTriedAnim = prevTriedAnim;
+				lockTriedAnim = false;
+				return false;
+			}
 			character.animation.play(AnimName, Force, Reversed, Frame);
 		}
 		else{ //Code for atlas characters
-			if(atlasCharacter.animInfoMap.get(AnimName) == null) { return false; }
+			if(atlasCharacter.animInfoMap.get(AnimName) == null){
+				curTriedAnim = prevTriedAnim;
+				lockTriedAnim = false;
+				return false;
+			}
 			atlasCharacter.playAnim(AnimName, Force, Reversed, Frame);
 		}
 
@@ -307,7 +306,9 @@ class Character extends FlxSpriteGroup
 			if(characterInfo.info.functions.playAnim != null){
 				characterInfo.info.functions.playAnim(this, AnimName);
 			}
+			if(!isAtlas){ sheetCharacterLooping = false; }
 		}
+		lockTriedAnim = false;
 
 		return true;
 	}
@@ -354,6 +355,7 @@ class Character extends FlxSpriteGroup
 		
 		if(!isAtlas){ //Code for sheet characters
 			//custom method for looping animations since the anim end callback doesnt run on looped anmations normally
+			sheetCharacterLooping = true;
 			if(animLoopPoints.get(name) != null){
 				_playAnim(name, true, false, animLoopPoints.get(name), true);
 			}
@@ -1015,6 +1017,19 @@ class Character extends FlxSpriteGroup
 		else{ //Code for atlas characters
 			return atlasCharacter.finishedAnim;
 		}
+	}
+	
+	public function curAnimLooping():Bool{
+		if(!isAtlas){ //Code for sheet characters
+			return sheetCharacterLooping;
+		}
+		else{ //Code for atlas characters
+			return atlasCharacter.isLooping;
+		}
+	}
+
+	inline public function curAnimFinishedOrLooping():Bool{
+		return curAnimFinished() || curAnimLooping();
 	}
 
 	public override function setPosition(X:Float = 0, Y:Float = 0) {

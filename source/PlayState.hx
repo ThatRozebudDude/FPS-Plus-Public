@@ -2548,7 +2548,7 @@ class PlayState extends MusicBeatState
 
 			popUpScore(note);
 
-			if(gf.hasAnimation("combo" + combo)){ gf.danceLockout = gf.playAnim("combo" + combo); }
+			if(gf.hasAnimation("combo" + combo)){ gf.playAnim("combo" + combo); }
 			if(combo > songStats.highestCombo) { songStats.highestCombo = combo; }
 
 			adjustHealthWithModifier(note.healingFunction(note));
@@ -2926,7 +2926,7 @@ class PlayState extends MusicBeatState
 		if(note is Note){
 			return ((character.characterInfo.info.characterPropertyOverrides.preventShortSing != null ? character.characterInfo.info.characterPropertyOverrides.preventShortSing : Character.PREVENT_SHORT_SING) ? !Utils.inRange(character.lastSingTime, Conductor.songPosition, (character.characterInfo.info.characterPropertyOverrides.shortSingTolerence != null ? character.characterInfo.info.characterPropertyOverrides.shortSingTolerence : Character.SHORT_SING_TOLERENCE)) : true);
 		}
-		return ((character.characterInfo.info.characterPropertyOverrides.loopAnimOnHold != null ? character.characterInfo.info.characterPropertyOverrides.loopAnimOnHold : Character.LOOP_ANIM_ON_HOLD) ? ((character.characterInfo.info.characterPropertyOverrides.holdLoopWait != null ? character.characterInfo.info.characterPropertyOverrides.holdLoopWait : Character.HOLD_LOOP_WAIT) ? (!character.isSinging || (character.timeInCurrentAnimation >= (3/24) || character.curAnimFinished())) : true) : false)
+		return ((character.characterInfo.info.characterPropertyOverrides.loopAnimOnHold != null ? character.characterInfo.info.characterPropertyOverrides.loopAnimOnHold : Character.LOOP_ANIM_ON_HOLD) ? ((character.characterInfo.info.characterPropertyOverrides.holdLoopWait != null ? character.characterInfo.info.characterPropertyOverrides.holdLoopWait : Character.HOLD_LOOP_WAIT) ? (!character.isSinging || (character.timeInCurrentAnimation >= (3/24) || character.curAnimFinishedOrLooping())) : true) : false)
 			&& ((character.characterInfo.info.characterPropertyOverrides.preventShortSing != null ? character.characterInfo.info.characterPropertyOverrides.preventShortSing : Character.PREVENT_SHORT_SING) ? !Utils.inRange(character.lastSingTime, Conductor.songPosition, (character.characterInfo.info.characterPropertyOverrides.shortSingTolerence != null ? character.characterInfo.info.characterPropertyOverrides.shortSingTolerence : Character.SHORT_SING_TOLERENCE)) : true);
 	}
 
@@ -3228,7 +3228,7 @@ class PlayState extends MusicBeatState
 			for(v in gf.dropAnims){
 				if(combo >= v){ dropAnimToPlay = v; }
 			}
-			gf.danceLockout = gf.playAnim("drop" + dropAnimToPlay);
+			gf.playAnim("drop" + dropAnimToPlay);
 		}
 		else{
 			if(combo > minCombo){
