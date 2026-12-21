@@ -257,6 +257,7 @@ class PlayState extends MusicBeatState
 	public var camGame:FlxCameraExt;
 	public var camOverlay:FlxCameraExt;
 	private var camGameZoomAdjust:Float = 0;
+	public var showingAlternateIcons:Bool = false;
 
 	public var defaultIconBopScale:Float = 1.2;
 	public var defaultIconBopTime:Float = 0.33;
@@ -1795,6 +1796,23 @@ class PlayState extends MusicBeatState
 		if (FlxG.keys.justPressed.ONE)
 			endSongCutsceneCheck();
 		#end
+
+		//Alternate icon easter egg thing. Official support. Cool.
+		if(FlxG.keys.justPressed.NINE && (boyfriend.characterInfo.info.extraData.exists("alternateIcon") || dad.characterInfo.info.extraData.exists("alternateIcon"))){
+			if(!showingAlternateIcons){
+				if(boyfriend.characterInfo.info.extraData.exists("alternateIcon")){
+					iconP1.setIconCharacter(boyfriend.characterInfo.info.extraData.get("alternateIcon"));
+				}
+				if(dad.characterInfo.info.extraData.exists("alternateIcon")){
+					iconP2.setIconCharacter(dad.characterInfo.info.extraData.get("alternateIcon"));
+				}
+			}
+			else{
+				iconP1.setIconCharacter(boyfriend.iconName);
+				iconP2.setIconCharacter(dad.iconName);
+			}
+			showingAlternateIcons = !showingAlternateIcons;
+		}
 		
 		leftPress = false;
 		leftRelease = false;

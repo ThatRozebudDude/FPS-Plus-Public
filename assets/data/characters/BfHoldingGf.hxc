@@ -33,6 +33,7 @@ class BfHoldingGf extends CharacterInfoBase
 		addAnimChain("bfCatch", "idle");
 
 		addExtraData("reposition", [128, 97]);
+		addExtraData("alternateIcon", "old-bf");
 	}
 
 }

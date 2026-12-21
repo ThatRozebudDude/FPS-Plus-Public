@@ -34,6 +34,7 @@ class BfChristmas extends CharacterInfoBase
 		addByLabel("singDOWN-censor", offset(), "Censor Down", 24, loop(true, -4));
 
 		addExtraData("reposition", [30, 6]);
+		addExtraData("alternateIcon", "old-bf");
 	}
 
 }

@@ -29,6 +29,7 @@ class BfCar extends CharacterInfoBase
 		addByLabel("hey", offset(), "Cheer", 24, loop(true, -4));
 
 		addExtraData("reposition", [32, 5]);
+		addExtraData("alternateIcon", "old-bf");
 	}
 
 }

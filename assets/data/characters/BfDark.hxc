@@ -40,6 +40,7 @@ class BfDark extends CharacterInfoBase
 
 		addExtraData("useRenderTexture", false); //Required to use the texture mix shader on a texture atlas like this.
 		addExtraData("reposition", [32, 5]);
+		addExtraData("alternateIcon", "old-bf");
 	}
 
 	var flashShader:TextureMixShader = new TextureMixShader(Paths.image("shared/boyfriend/spritemap1"));

@@ -2,7 +2,7 @@
 
 ## New Features
 
-
+- Added back the health icon easter egg. *(With some new features...)*
 
 ## Adjustments
 

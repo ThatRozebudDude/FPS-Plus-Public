@@ -131,7 +131,12 @@ class CharacterEvents extends Events
 				if (dad.charClass == args[1]){ return; }
 
 				var newCharacter = new Character(dad.x, dad.y, args[1]);
-				playstate.iconP2.setIconCharacter(newCharacter.iconName);
+				if(playstate.showingAlternateIcons && newCharacter.characterInfo.info.extraData.exists("alternateIcon")){
+					playstate.iconP2.setIconCharacter(newCharacter.characterInfo.info.extraData.get("alternateIcon"));
+				}
+				else{
+					playstate.iconP2.setIconCharacter(newCharacter.iconName);
+				}
 
 				if((playstate.stage.useStartPoints && !playstate.stage.overrideDadStartPoints) || (!playstate.stage.useStartPoints && playstate.stage.overrideDadStartPoints)){
 					newCharacter.setPosition(playstate.stage.dadStart.x - ((newCharacter.getFrameWidth() * newCharacter.getScale().x)/2), playstate.stage.dadStart.y - (newCharacter.getFrameHeight() * newCharacter.getScale().y));
@@ -172,7 +177,12 @@ class CharacterEvents extends Events
 				if (boyfriend.charClass == args[1]){ return; }
 
 				var newCharacter = new Character(boyfriend.x, boyfriend.y, args[1], true);
-				playstate.iconP1.setIconCharacter(newCharacter.iconName);
+				if(playstate.showingAlternateIcons && newCharacter.characterInfo.info.extraData.exists("alternateIcon")){
+					playstate.iconP1.setIconCharacter(newCharacter.characterInfo.info.extraData.get("alternateIcon"));
+				}
+				else{
+					playstate.iconP1.setIconCharacter(newCharacter.iconName);
+				}
 
 				if((playstate.stage.useStartPoints && !playstate.stage.overrideBfStartPoints) || (!playstate.stage.useStartPoints && playstate.stage.overrideBfStartPoints)){
 					newCharacter.setPosition(playstate.stage.bfStart.x - ((newCharacter.getFrameWidth() * newCharacter.getScale().x)/2), playstate.stage.bfStart.y - (newCharacter.getFrameHeight() * newCharacter.getScale().y));

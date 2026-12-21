@@ -30,6 +30,7 @@ class BfPixel extends CharacterInfoBase
 
 		addExtraData("dropShadowMask", "week6/weeb/erect/masks/bfPixel_mask");
 		addExtraData("dropShadowMaskThreshold", 1);
+		addExtraData("alternateIcon", "old-bf-pixel");
 	}
 
 }
