@@ -23,3 +23,5 @@
 # Modding API Version 1.10.0
 
 - You can now play an uninterruptible animation with the `playAnim` event.
+
+- You can now assign an alternate icon that appears when you press 9 in PlayState.
