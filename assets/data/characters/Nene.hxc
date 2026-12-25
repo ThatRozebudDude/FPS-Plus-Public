@@ -2,6 +2,7 @@ package characters;
 
 import objects.ABot;
 import flixel.FlxG;
+import shaders.AdjustColorShader;
 
 class Nene extends CharacterInfoBase
 {
@@ -53,12 +54,15 @@ class Nene extends CharacterInfoBase
 		info.bopFrequency = 1;
 
 		info.functions.create = create;
+		info.functions.postCreate = postCreate;
 		info.functions.songStart = songStart;
 		info.functions.songEnd = songEnd;
 		info.functions.update = update;
+		info.functions.playAnim = playAnim;
 		info.functions.beat = beat;
 		info.functions.countdownBeat = countdownBeat;
 		info.functions.danceOverride = danceOverride;
+		info.functions.applyShader = applyShader;
 
 		addAction("hairBlow", hairBlow);
 		addAction("hairFall", hairFall);
@@ -72,6 +76,8 @@ class Nene extends CharacterInfoBase
 	var abot:ABot;
 	var abotLookDir:Bool = false;
 
+	var heart:AtlasSprite;
+
 	final BLINK_MIN:Float = 1;
 	final BLINK_MAX:Float = 3;
 
@@ -79,6 +85,14 @@ class Nene extends CharacterInfoBase
 		abot = new ABot(-126, 380.5);
 		abot.lookLeft();
 		addToCharacter(abot);
+		
+		heart = new AtlasSprite(217, 0, Paths.getTextureAtlas("shared/nene-heart"));
+		heart.addFullAnimation("heart", 24, false);
+		heart.visible = false;
+	}
+
+	function postCreate(character:Character):Void{
+		addToCharacter(heart);
 	}
 
 	function update(character:Character, elapsed:Float):Void{
@@ -115,6 +129,16 @@ class Nene extends CharacterInfoBase
 				abotLookDir = !abotLookDir;
 				abot.lookRight();
 			}
+		}
+	}
+
+	function playAnim(character:Character, anim:String):Void{
+		if(anim == "combo50"){
+			heart.playAnim("heart", true);
+			heart.visible = true;
+		}
+		else{
+			heart.visible = false;
 		}
 	}
 
@@ -174,6 +198,20 @@ class Nene extends CharacterInfoBase
 		}
 		else{
 			character.playAnim("hairFallKnife");
+		}
+	}
+
+	function applyShader(character:Character, shader:FlxShader):Void{
+		character.getSprite().shader = shader;
+		abot.applyShader(shader);
+
+		switch(ReflectUtil.getClassNameOf(shader)){
+			case "shaders.DropShadowShader":
+				heart.shader = new AdjustColorShader(shader.baseBrightness, shader.baseHue, shader.baseContrast, shader.baseSaturation).shader;
+
+			default:
+				//trace("Generic shader transfer: " + ReflectUtil.getClassNameOf(shader));
+				heart.shader = shader;
 		}
 	}
 

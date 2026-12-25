@@ -3,6 +3,7 @@ package characters;
 import objects.ABot;
 import flixel.FlxG;
 import shaders.DropShadowShader;
+import shaders.AdjustColorShader;
 
 class NeneTankmen extends CharacterInfoBase
 {
@@ -52,6 +53,7 @@ class NeneTankmen extends CharacterInfoBase
 		info.functions.songStart = songStart;
 		info.functions.songEnd = songEnd;
 		info.functions.update = update;
+		info.functions.playAnim = playAnim;
 		info.functions.beat = beat;
 		info.functions.countdownBeat = countdownBeat;
 		info.functions.applyShader = applyShader;
@@ -64,6 +66,8 @@ class NeneTankmen extends CharacterInfoBase
 
 	var abot:ABot;
 	var abotLookDir:Bool = false;
+
+	var heart:AtlasSprite;
 
 	var speakerGuysBack:FlxSprite;
 	var speakerGuysFront:FlxSprite;
@@ -80,6 +84,10 @@ class NeneTankmen extends CharacterInfoBase
 		abot = new ABot(-126, 380.5);
 		abot.lookLeft();
 		addToCharacter(abot);
+
+		heart = new AtlasSprite(217, 0, Paths.getTextureAtlas("shared/nene-heart"));
+		heart.addFullAnimation("heart", 24, false);
+		heart.visible = false;
 	}
 	
 	function postCreate(character:Character):Void{
@@ -87,6 +95,8 @@ class NeneTankmen extends CharacterInfoBase
 		speakerGuysFront.frames = Paths.getSparrowAtlas("week7/speakerGuys");
 		speakerGuysFront.animation.addByPrefix("bop", "speaker guys top", 24 , false);
 		addToCharacter(speakerGuysFront);
+
+		addToCharacter(heart);
 	}
 
 	function update(character:Character, elapsed:Float):Void{
@@ -108,6 +118,16 @@ class NeneTankmen extends CharacterInfoBase
 				abotLookDir = !abotLookDir;
 				abot.lookRight();
 			}
+		}
+	}
+
+	function playAnim(character:Character, anim:String):Void{
+		if(anim == "combo50"){
+			heart.playAnim("heart", true);
+			heart.visible = true;
+		}
+		else{
+			heart.visible = false;
 		}
 	}
 
@@ -176,10 +196,13 @@ class NeneTankmen extends CharacterInfoBase
 				speakerGuysFrontShader.maskThreshold = 1;
 				speakerGuysFrontShader.useAltMask = true;
 
+				heart.shader = new AdjustColorShader(shader.baseBrightness, shader.baseHue, shader.baseContrast, shader.baseSaturation).shader;
+
 			default:
-				trace("Generic shader transfer: " + ReflectUtil.getClassNameOf(shader));
+				//trace("Generic shader transfer: " + ReflectUtil.getClassNameOf(shader));
 				speakerGuysBack.shader = shader;
 				speakerGuysFront.shader = shader;
+				heart.shader = shader;
 		}
 	}
 

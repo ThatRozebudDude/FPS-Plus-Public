@@ -20,6 +20,8 @@
 
 - Prevent `null` categories from being created in Freeplay.
 
+- Fixed Nene's combo heart having a rim light applied to it on some stages.
+
 # Modding API Version 1.10.0
 
 - You can now play an uninterruptible animation with the `playAnim` event.
